@@ -17,7 +17,7 @@
 <p align="center">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-blue" />
   <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10.0-purple" />
-  <img alt="Version" src="https://img.shields.io/badge/version-2.1.1.0-brightgreen" />
+  <img alt="Version" src="https://img.shields.io/badge/version-2.1.2.0-brightgreen" />
 </p>
 
 <p align="center">
@@ -45,6 +45,10 @@ Most existing tools focus on **detection and scanning**. But in real organizatio
 Many teams still manage OSS usage reviews using Excel, emails, and Word documents. There is no standard tool for this workflow. Dependa was created to fill that gap.
 
 > **Product category**: OSS Governance / SBOM Review Management Tool
+
+## v2.1.2.0 (2026-11-19)
+
+Improved the layout of the "Choose Your Plan" screen shown when you upgrade to Pro. The bundled definition data is the same as in v2.1.1.0 (version 2026.11.08).
 
 ## v2.1.1.0 (2026-11-09)
 
