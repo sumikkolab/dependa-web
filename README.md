@@ -97,7 +97,7 @@ Dependa is not a scanner. It is a tool for reviewing, documenting, and explainin
 
 Import **CycloneDX** (1.2–1.7) and **SPDX** (2.2–2.3) JSON — auto-detected. Or scan a local folder (Python / NuGet / Node.js).
 
-Every component gets a **Risk Level** (High Risk / Risk / Known-Normal) with Risk Reason, Recommended Action, Evidence, and Confidence.
+Every component gets a **Risk Level** (High Risk, Medium risk, or Known / Normal) with Risk Reason, Recommended Action, Evidence, and Confidence.
 
 <p align="center">
   <img src="https://dependa.sumikkolab.com/manual/images/vulnerability-analysis-en.png?v=2.0" alt="Risk classification — High Risk components" width="720" />

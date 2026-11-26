@@ -55,12 +55,12 @@
       <tr><th>セクション</th><th>内容</th></tr>
       <tr><td>ヘッダ</td><td>プロジェクト名、スキャン日時、Dependa バージョン（v2.0）が表示されます。</td></tr>
       <tr><td>Executive Summary</td><td>レビュー統計（レビュー済み件数、リスク別件数）、依存ライブラリ数、脆弱性サマリ、ライセンス分類サマリをカード形式で表示します。</td></tr>
-      <tr><td>Action Required</td><td>対処が必要なアイテムの一覧です。High Risk / Risk に該当するパッケージとその推奨アクションが表示されます。</td></tr>
+      <tr><td>Action Required</td><td>対処が必要なアイテムの一覧です。SBOM レビューのレポートでは、レビューで「要対応」にした部品と、リスク分析でリスクが「高」の部品を、推奨対応とともに表示します。</td></tr>
       <tr><td>リスク分析</td><td>各パッケージのリスク詳細です。RiskReason（リスクの理由）、RecommendedAction（推奨アクション）、Evidence（根拠）、Confidence（確信度）が含まれます。</td></tr>
       <tr><td>ポリシー判定</td><td>適用ポリシー名、アクション別件数（許可 / 要承認 / 禁止）が表示されます。</td></tr>
       <tr><td>依存ライブラリ表</td><td>検出されたすべてのパッケージの名前、バージョン、エコシステム、ライセンス、リスクレベルの一覧です。</td></tr>
       <tr><td>脆弱性表</td><td>検出された脆弱性の ID、影響パッケージ、CVSS スコア、重大度、説明の一覧です。</td></tr>
-      <tr><td>ライセンス表</td><td>各パッケージのライセンス SPDX ID と分類（High Risk / Risk / Known-Normal / Unknown）の一覧です。</td></tr>
+      <tr><td>ライセンス表</td><td>各パッケージのライセンス SPDX ID と分類の一覧です。フォルダースキャンのレポートでは、分類は「承認」「注意」「禁止」「不明」です。</td></tr>
       <tr><td>AI セクション</td><td>AI Governance 分析の結果サマリ（AI BOM、Excessive Agency、Data Sovereignty）が含まれます。</td></tr>
       <tr><td>免責事項（Disclaimer）</td><td>レポートの利用に関する免責事項が記載されます。</td></tr>
     </table>
@@ -148,12 +148,12 @@
       <tr><th>Section</th><th>Content</th></tr>
       <tr><td>Header</td><td>Displays the project name, scan date/time, and Dependa version (v2.0).</td></tr>
       <tr><td>Executive Summary</td><td>Review statistics (reviewed count, risk breakdown), dependency count, vulnerability summary, and license classification summary in card format.</td></tr>
-      <tr><td>Action Required</td><td>List of items requiring attention. Shows High Risk / Risk packages with their recommended actions.</td></tr>
+      <tr><td>Action Required</td><td>List of items requiring attention. The SBOM review report shows components marked "Action required" in the review and components rated "High" in the risk analysis, with their recommended actions.</td></tr>
       <tr><td>Risk Analysis</td><td>Detailed risk information per package: RiskReason, RecommendedAction, Evidence, and Confidence.</td></tr>
       <tr><td>Policy Result</td><td>Applied policy name and action count breakdown (Allowed / NeedApproval / Prohibited).</td></tr>
       <tr><td>Dependencies Table</td><td>Lists all detected packages with name, version, ecosystem, license, and risk level.</td></tr>
       <tr><td>Vulnerabilities Table</td><td>Lists detected vulnerabilities with ID, affected package, CVSS score, severity, and description.</td></tr>
-      <tr><td>Licenses Table</td><td>Lists each package's SPDX license ID and classification (High Risk / Risk / Known-Normal / Unknown).</td></tr>
+      <tr><td>Licenses Table</td><td>Lists each package's SPDX license ID and classification. In the folder scan report, the classifications are Approved, Caution, Prohibited, and Unknown.</td></tr>
       <tr><td>AI Section</td><td>AI Governance analysis summary (AI BOM, Excessive Agency, Data Sovereignty).</td></tr>
       <tr><td>Disclaimer</td><td>Legal disclaimer regarding report usage.</td></tr>
     </table>

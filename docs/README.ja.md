@@ -89,11 +89,11 @@ Dependa はスキャナではありません。OSS 利用の判断を記録し�
 
 **CycloneDX**（1.2〜1.7）と **SPDX**（2.2〜2.3）の JSON を自動判定してインポート。またはフォルダースキャン（Python / NuGet / Node.js）。
 
-すべてのコンポーネントに **リスクレベル**（高リスク / リスクあり / 既知・通常）、リスク理由、推奨対応、根拠、確信度を付与。
+すべてのコンポーネントに **リスクレベル**（高リスク / 中リスク / 既知・通常）、リスク理由、推奨対応、根拠、確信度を付与。
 
 <p align="center">
   <img src="https://dependa.sumikkolab.com/manual/images/scan-results-ja.png?v=2.0" alt="リスク分析" width="720" />
-  <br><sub>Unknown ライセンスが高リスクとして分類されている例 — ガイドパネルで次の手順を案内</sub>
+  <br><sub>不明なライセンスが高リスクとして分類されている例 — ガイドパネルで次の手順を案内</sub>
 </p>
 
 ---
@@ -104,7 +104,7 @@ Dependa はスキャナではありません。OSS 利用の判断を記録し�
 
 <p align="center">
   <img src="https://dependa.sumikkolab.com/manual/images/review-detail-enriched-ja.png?v=2.0" alt="レビュー詳細" width="720" />
-  <br><sub>オンライン補完で Unknown → MIT に解決。詳細パネルにライセンス情報・PURL・レビューコントロール</sub>
+  <br><sub>オンライン補完で、不明だったライセンスを MIT に解決。詳細パネルにライセンス情報・PURL・レビューコントロール</sub>
 </p>
 
 ワークフロー: **未開始 → レビュー中 → 完了 → 承認待ち → 差し戻し**

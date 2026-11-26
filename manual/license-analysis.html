@@ -55,7 +55,7 @@
     <p>Dependa は依存ライブラリのライセンスを自動的に特定し、リスクの度合いに応じて分類してくれます。</p>
 
     <h2>v2.0 ライセンスリスク分類</h2>
-    <p>Dependa v2.0 の SBOM レビューでは、SPDX ID（ライセンスの国際標準識別子）で表したライセンスと脆弱性の情報をもとに、各部品を以下のリスクレベルに分類します。Unknown の行は、ライセンスを特定できない場合の扱いです。</p>
+    <p>Dependa v2.0 の SBOM レビューでは、SPDX ID（ライセンスの国際標準識別子）で表したライセンスと脆弱性の情報をもとに、各部品を以下のリスクレベルに分類します。「不明」の行は、ライセンスを特定できない場合や、内容を確認できない場合の扱いです。</p>
     <table class="manual-table">
       <tr><th>リスクレベル</th><th>意味</th><th>代表的なライセンス</th></tr>
       <tr>
@@ -74,8 +74,8 @@
         <td>MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC</td>
       </tr>
       <tr>
-        <td style="color:#64748b;font-weight:600;">Unknown</td>
-        <td>ライセンスを特定できなかったパッケージです。手動確認を推奨します。SBOM レビュー画面では高リスクとして表示されます。</td>
+        <td style="color:#64748b;font-weight:600;">不明</td>
+        <td>ライセンスを特定できない、または内容を確認できないパッケージです。手動確認を推奨します。SBOM レビューでは、ライセンスが空、解析できない、または確認できない値（LicenseRef、NOASSERTION など）の場合に高リスクになります。SPDX の式として解析できる未知の ID は、確認できない値やコピーレフトに当たらなければ高リスクになりません。脆弱性があれば中リスク、なければ既知・通常です。</td>
         <td>（ライセンス情報なし）</td>
       </tr>
     </table>
@@ -121,8 +121,8 @@
     </table>
     <ul>
       <li>依存関係ごとに、指定のバージョンのライセンス情報を照会します。ローカルに情報があるパッケージでは照会結果を検証に使い、情報がないパッケージでは補完に使います。</li>
-      <li>バージョンが確定しない依存関係は、別のバージョンの情報で断定しないように照会せず、失敗の件数に数えます。ローカルにも情報がなければ、ライセンスは Unknown になります。NuGet のワイルドカード指定だけは、公開されているバージョンから解決して照会します。</li>
-      <li>Unknown の数を減らし、より正確な分析結果を得られます。</li>
+      <li>バージョンが確定しない依存関係は、別のバージョンの情報で断定しないように照会せず、失敗の件数に数えます。ローカルにも情報がなければ、ライセンスは「不明」になります。NuGet のワイルドカード指定だけは、公開されているバージョンから解決して照会します。</li>
+      <li>「不明」の数を減らし、より正確な分析結果を得られます。</li>
       <li>設定画面の「オンラインライセンス補完を有効にする」をオンにすると有効になります。</li>
     </ul>
 
@@ -156,7 +156,7 @@
     <p>Dependa automatically identifies the licenses of your dependency libraries and classifies them by risk level.</p>
 
     <h2>v2.0 License Risk Classification</h2>
-    <p>In SBOM review, Dependa v2.0 classifies each component into one of the following risk levels based on its license, expressed with SPDX IDs (international standard license identifiers), and its vulnerability information. The Unknown row shows how an unidentified license is handled.</p>
+    <p>In SBOM review, Dependa v2.0 classifies each component into one of the following risk levels based on its license, expressed with SPDX IDs (international standard license identifiers), and its vulnerability information. The Unknown row shows how a license that cannot be identified or verified is handled.</p>
     <table class="manual-table">
       <tr><th>Risk Level</th><th>Meaning</th><th>Example Licenses</th></tr>
       <tr>
@@ -176,7 +176,7 @@
       </tr>
       <tr>
         <td style="color:#64748b;font-weight:600;">Unknown</td>
-        <td>License could not be identified. Manual verification is recommended. The SBOM review screen shows it as High Risk.</td>
+        <td>A package whose license cannot be identified or verified. Manual verification is recommended. In SBOM review, it is High Risk if the license is empty, cannot be parsed, or is a value that cannot be verified (such as LicenseRef or NOASSERTION). An unknown ID that parses as an SPDX expression is not High Risk unless it is a value that cannot be verified or is copyleft. It is Medium risk if it has vulnerabilities, and Known / Normal if it has none.</td>
         <td>(No license information)</td>
       </tr>
     </table>
