@@ -47,7 +47,7 @@
     </div>
 
     <h1>Chapter 4: ライセンス分析</h1>
-    <p class="subtitle">ライセンスリスクを自動分類（High Risk / Risk / Known-Normal）</p>
+    <p class="subtitle">ライセンスリスクを自動分類（高リスク / 中リスク / 既知・通常）</p>
 
     <h2>ライセンスとは</h2>
     <p>ソフトウェアライセンスとは、そのソフトウェアをどのように使ってよいかを定めたルール（使用許諾条件）のことです。外部のライブラリを自分のプロジェクトに組み込んで使う場合、そのライブラリのライセンス条件を守る必要があります。</p>
@@ -55,22 +55,22 @@
     <p>Dependa は依存ライブラリのライセンスを自動的に特定し、リスクの度合いに応じて分類してくれます。</p>
 
     <h2>v2.0 ライセンスリスク分類</h2>
-    <p>Dependa v2.0 では SPDX ID（ライセンスの国際標準識別子）をもとに、各ライセンスを以下のリスクレベルに分類します。</p>
+    <p>Dependa v2.0 の SBOM レビューでは、SPDX ID（ライセンスの国際標準識別子）で表したライセンスと脆弱性の情報をもとに、各部品を以下のリスクレベルに分類します。Unknown の行は、ライセンスを特定できない場合の扱いです。</p>
     <table class="manual-table">
       <tr><th>リスクレベル</th><th>意味</th><th>代表的なライセンス</th></tr>
       <tr>
-        <td style="color:#dc2626;font-weight:600;">High Risk</td>
-        <td>商用利用の制限や強いコピーレフト条件があり、組み込みは推奨されません。早急な確認が必要です。</td>
-        <td>GPL-3.0, AGPL-3.0, SSPL-1.0</td>
+        <td style="color:#dc2626;font-weight:600;">高リスク</td>
+        <td>ライセンスが空、解析できない、確認できない（LicenseRef、BUSL-1.1 など）、またはコピーレフト（LGPL・MPL を含む）の部品です。</td>
+        <td>GPL-3.0, AGPL-3.0, SSPL-1.0, LGPL-3.0, MPL-2.0, BUSL-1.1</td>
       </tr>
       <tr>
-        <td style="color:#ca8a04;font-weight:600;">Risk</td>
-        <td>利用は可能ですが、条件（ソースコード公開義務など）に注意が必要です。</td>
-        <td>LGPL-2.1, LGPL-3.0, MPL-2.0, EPL-2.0</td>
+        <td style="color:#ca8a04;font-weight:600;">中リスク</td>
+        <td>脆弱性があり、高リスクの条件に該当しない部品です。</td>
+        <td>—</td>
       </tr>
       <tr>
-        <td style="color:#16a34a;font-weight:600;">Known-Normal</td>
-        <td>商用利用を含め、一般的に安全に利用できるライセンスです。</td>
+        <td style="color:#16a34a;font-weight:600;">既知・通常</td>
+        <td>特別な確認条件がない部品です。</td>
         <td>MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC</td>
       </tr>
       <tr>
@@ -88,7 +88,7 @@
     <p>レビュー時に追加確認が推奨されるライセンスには HTML レポート上で「要確認」バッジと理由ラベルが表示されます。v2.0.5.0 でも判定軸は変更されていません。レビュアーが判断する際の補助情報として位置づけられます。</p>
     <table class="manual-table">
       <tr><th>表示</th><th>意味</th><th>対象例</th></tr>
-      <tr><td>分類 disclaimer（テーブル直前）</td><td>「分類はレビュー時の初期分類であり、最終的な利用可否判断ではありません」</td><td>すべてのレポート</td></tr>
+      <tr><td>分類 disclaimer（テーブル直前）</td><td>「分類はレビュー時の初期分類であり、最終的な利用可否判断ではありません」</td><td>ライセンスの一覧があるスキャンの HTML レポートと、SBOM レビューのレポート</td></tr>
       <tr><td><strong>要確認</strong> バッジ</td><td>利用形態によって判断が分かれるライセンス。レビュアー確認推奨</td><td>BUSL-1.1 / Elastic-2.0 / CC-BY-4.0 / Zlib / Artistic-2.0 / QuestPDF Community / Microsoft Software License</td></tr>
       <tr><td>理由: 非 OSI 承認ライセンス</td><td>OSI 承認外（一般的な OSS と異なる利用条件の可能性）</td><td>BUSL-1.1 / Elastic-2.0</td></tr>
       <tr><td>理由: Source-available（利用形態次第）</td><td>ソースは閲覧可能だが、SaaS 提供等で制約あり</td><td>BUSL-1.1 / Elastic-2.0</td></tr>
@@ -103,16 +103,16 @@
 
     <div class="screenshot">
       <img src="images/license-analysis-ja.png" alt="ライセンス分析画面">
-      <div class="caption">ライセンス分析 — High Risk / Risk / Known-Normal の 3 段階分類</div>
+      <div class="caption">ライセンス分析 — 「高リスク」「中リスク」「既知・通常」の 3 段階分類</div>
     </div>
 
     <div class="screenshot">
       <img src="images/oss-review-ja.png" alt="オンライン補完後のレビュー画面">
-      <div class="caption">オンライン補完によりライセンスが特定され Known-Normal と判定された結果</div>
+      <div class="caption">オンライン補完によりライセンスが特定され「既知・通常」と判定された結果</div>
     </div>
 
     <h2>オンライン補完（PyPI / npm / NuGet） <span class="pro-badge">PRO</span></h2>
-    <p>Pro プランでは、依存定義ファイルだけではライセンスが特定できない場合に、パッケージレジストリからライセンス情報をオンラインで補完します。</p>
+    <p>Pro プランでは、パッケージレジストリからライセンス情報をオンラインで取得し、ライセンスの補完と検証に使います。</p>
     <table class="manual-table">
       <tr><th>レジストリ</th><th>対象</th></tr>
       <tr><td>PyPI</td><td>Python パッケージ</td></tr>
@@ -123,16 +123,16 @@
       <li>依存関係ごとに、指定のバージョンのライセンス情報を照会します。ローカルに情報があるパッケージでは照会結果を検証に使い、情報がないパッケージでは補完に使います。</li>
       <li>バージョンが確定しない依存関係は、別のバージョンの情報で断定しないように照会せず、失敗の件数に数えます。ローカルにも情報がなければ、ライセンスは Unknown になります。NuGet のワイルドカード指定だけは、公開されているバージョンから解決して照会します。</li>
       <li>Unknown の数を減らし、より正確な分析結果を得られます。</li>
-      <li>設定画面の「オンライン補完」を ON にすると有効になります。</li>
+      <li>設定画面の「オンラインライセンス補完を有効にする」をオンにすると有効になります。</li>
     </ul>
 
     <h2>リスク分類と判定の条件</h2>
-    <p>Dependa は、決まった条件でライセンスのリスクを分類し、ライセンス分析の PASS・REVIEW・BLOCK を判定します。スキャンのポリシー判定は、ライセンスの区分・種類とポリシーの設定に基づきます。</p>
+    <p>Dependa は、決まった条件でライセンスのリスクを分類し、ライセンス分析の PASS・REVIEW・BLOCK を判定します。スキャンのポリシー判定は、脆弱性、未対応の依存関係エントリ、ライセンスの区分とポリシーの設定に基づきます。</p>
     <div class="warn-box">
-      <p><strong>High Risk になる条件:</strong> High Risk に分類されるライセンスが 1 件でも検出された場合、そのパッケージは High Risk と判定されます。</p>
+      <p><strong>SBOM レビューで高リスクになる条件:</strong> ライセンスが空、解析できない、確認できない（LicenseRef、BUSL-1.1 など）、またはコピーレフト（LGPL・MPL を含む）の部品は、高リスクと判定します。</p>
     </div>
-    <p>Risk のライセンスがある場合は Risk となりますが、利用条件を確認した上での使用を推奨します。</p>
-    <p>コピーレフトの語（GPL・AGPL・LGPL・MPL）を含むライセンス式は、<code>AND</code> と <code>OR</code> のどちらでも要確認（REVIEW）と判定します。<code>BSD-GPL</code> のような名前も同じです。禁止に分類されたライセンスはブロック（BLOCK）と判定します。<code>MIT</code>、<code>Apache-2.0</code> など単独の許容 ID は合格（PASS）と判定します。</p>
+    <p>SBOM レビューでは、高リスクに該当せず、脆弱性がある部品を中リスクと判定します。</p>
+    <p>ライセンス分析では、禁止に分類されたライセンス（GPL-2.0、GPL-3.0、AGPL-3.0、SSPL-1.0 など）を含むライセンス式は、<code>AND</code> と <code>OR</code> のどちらでもブロック（BLOCK）と判定します。禁止のライセンスを含まないコピーレフト（LGPL・MPL など）のライセンス式は、要確認（REVIEW）と判定します。<code>BSD-GPL</code> のような定義にない名前も要確認（REVIEW）です。<code>MIT</code>、<code>Apache-2.0</code> など単独の許容 ID は合格（PASS）と判定します。</p>
 
     <div class="chapter-nav">
       <a href="vulnerability-analysis.html">&larr; 前へ: 脆弱性分析とリスク分析</a>
@@ -148,7 +148,7 @@
     </div>
 
     <h1>Chapter 4: License Analysis</h1>
-    <p class="subtitle">Automatically classify license risks (High Risk / Risk / Known-Normal)</p>
+    <p class="subtitle">Automatically classify license risks (High Risk, Medium risk, Known / Normal)</p>
 
     <h2>What Are Licenses?</h2>
     <p>A software license defines the rules (terms and conditions) governing how software may be used. When you incorporate external libraries into your project, you must comply with each library's license terms.</p>
@@ -156,22 +156,22 @@
     <p>Dependa automatically identifies the licenses of your dependency libraries and classifies them by risk level.</p>
 
     <h2>v2.0 License Risk Classification</h2>
-    <p>Dependa v2.0 classifies each license into one of the following risk levels based on SPDX IDs (international standard license identifiers):</p>
+    <p>In SBOM review, Dependa v2.0 classifies each component into one of the following risk levels based on its license, expressed with SPDX IDs (international standard license identifiers), and its vulnerability information. The Unknown row shows how an unidentified license is handled.</p>
     <table class="manual-table">
       <tr><th>Risk Level</th><th>Meaning</th><th>Example Licenses</th></tr>
       <tr>
         <td style="color:#dc2626;font-weight:600;">High Risk</td>
-        <td>Has commercial use restrictions or strong copyleft conditions. Not recommended for inclusion. Immediate review required.</td>
-        <td>GPL-3.0, AGPL-3.0, SSPL-1.0</td>
+        <td>A component whose license is empty, cannot be parsed, cannot be verified (such as LicenseRef or BUSL-1.1), or is copyleft (including LGPL and MPL).</td>
+        <td>GPL-3.0, AGPL-3.0, SSPL-1.0, LGPL-3.0, MPL-2.0, BUSL-1.1</td>
       </tr>
       <tr>
-        <td style="color:#ca8a04;font-weight:600;">Risk</td>
-        <td>Can be used, but conditions (such as source code disclosure) require attention.</td>
-        <td>LGPL-2.1, LGPL-3.0, MPL-2.0, EPL-2.0</td>
+        <td style="color:#ca8a04;font-weight:600;">Medium risk</td>
+        <td>A component that has vulnerabilities and does not meet the High Risk condition.</td>
+        <td>—</td>
       </tr>
       <tr>
-        <td style="color:#16a34a;font-weight:600;">Known-Normal</td>
-        <td>Generally safe for use, including commercial use.</td>
+        <td style="color:#16a34a;font-weight:600;">Known / Normal</td>
+        <td>A component with no special review condition.</td>
         <td>MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC</td>
       </tr>
       <tr>
@@ -189,7 +189,7 @@
     <p>Licenses that benefit from additional reviewer confirmation display a "Review required" badge and a reason label in the HTML report. In v2.0.5.0, the classification logic itself is unchanged — these labels serve as supporting context for the reviewer's decision.</p>
     <table class="manual-table">
       <tr><th>Display</th><th>Meaning</th><th>Examples</th></tr>
-      <tr><td>Classification disclaimer (above the table)</td><td>"Classifications shown here are initial inputs for review, not final judgments."</td><td>All reports</td></tr>
+      <tr><td>Classification disclaimer (above the table)</td><td>"Classifications shown here are initial inputs for review, not final judgments."</td><td>Scan HTML reports that include a license list, and SBOM review reports</td></tr>
       <tr><td><strong>Review required</strong> badge</td><td>License whose decision depends on usage. Reviewer confirmation recommended.</td><td>BUSL-1.1 / Elastic-2.0 / CC-BY-4.0 / Zlib / Artistic-2.0 / QuestPDF Community / Microsoft Software License</td></tr>
       <tr><td>Reason: Not OSI-approved</td><td>Not on the OSI-approved list (terms may differ from common OSS).</td><td>BUSL-1.1 / Elastic-2.0</td></tr>
       <tr><td>Reason: Source-available (depends on usage)</td><td>Source is viewable but SaaS-style restrictions may apply.</td><td>BUSL-1.1 / Elastic-2.0</td></tr>
@@ -204,16 +204,16 @@
 
     <div class="screenshot">
       <img src="images/license-analysis-en.png" alt="License Analysis">
-      <div class="caption">License analysis — High Risk / Risk / Known-Normal classification</div>
+      <div class="caption">License analysis — High Risk, Medium risk, and Known / Normal classification</div>
     </div>
 
     <div class="screenshot">
       <img src="images/oss-review-en.png" alt="Review Screen After Online Enrichment">
-      <div class="caption">Licenses identified through online enrichment, classified as Known-Normal</div>
+      <div class="caption">Licenses identified through online enrichment, classified as Known / Normal</div>
     </div>
 
     <h2>Online Enrichment (PyPI / npm / NuGet) <span class="pro-badge">PRO</span></h2>
-    <p>With the Pro plan, when license information cannot be determined from dependency files alone, Dependa retrieves license data online from package registries.</p>
+    <p>With the Pro plan, Dependa retrieves license data online from package registries and uses it to fill gaps and to verify license information.</p>
     <table class="manual-table">
       <tr><th>Registry</th><th>Target</th></tr>
       <tr><td>PyPI</td><td>Python packages</td></tr>
@@ -224,16 +224,16 @@
       <li>Queries the license information of the specified version of each dependency. Packages with local information use the result for verification. Packages without local information use it to fill the gap.</li>
       <li>A dependency without a confirmed version is not queried, so that information from another version is not applied to it, and it counts as a failed query. Without local information, its license is Unknown. Only NuGet wildcard versions are resolved from the published versions and then queried.</li>
       <li>Reduces the number of Unknown results for more accurate analysis.</li>
-      <li>Enable "Online Enrichment" in the Settings screen to activate.</li>
+      <li>To activate, select "Enable online license metadata lookup" in the Settings screen.</li>
     </ul>
 
     <h2>Risk classification and judgment conditions</h2>
-    <p>Dependa classifies license risks and determines PASS, REVIEW, or BLOCK in license analysis by fixed conditions. Scan policy judgments are based on license categories, types, and policy settings.</p>
+    <p>Dependa classifies license risks and determines PASS, REVIEW, or BLOCK in license analysis by fixed conditions. Scan policy judgments are based on vulnerabilities, unsupported dependency entries, license categories, and policy settings.</p>
     <div class="warn-box">
-      <p><strong>High Risk condition:</strong> If even one High Risk license is detected, the package is classified as High Risk.</p>
+      <p><strong>High Risk condition in SBOM review:</strong> A component is classified as High Risk if its license is empty, cannot be parsed, cannot be verified (such as LicenseRef or BUSL-1.1), or is copyleft (including LGPL and MPL).</p>
     </div>
-    <p>If Risk licenses are present, the package is classified as Risk. However, reviewing the specific license terms before use is recommended.</p>
-    <p>A license expression that includes a copyleft term (GPL, AGPL, LGPL, or MPL) is judged as needing review (REVIEW), with either <code>AND</code> or <code>OR</code>. The same applies to a name such as <code>BSD-GPL</code>. A license classified as prohibited is judged as BLOCK. A single permissive ID such as <code>MIT</code> or <code>Apache-2.0</code> is judged as PASS.</p>
+    <p>In SBOM review, a component that has vulnerabilities and is not High Risk is classified as Medium risk.</p>
+    <p>In license analysis, a license expression that includes a prohibited license (such as GPL-2.0, GPL-3.0, AGPL-3.0, or SSPL-1.0) is judged as BLOCK, with either <code>AND</code> or <code>OR</code>. A copyleft license expression (such as LGPL or MPL) without a prohibited license is judged as needing review (REVIEW). A name that is not in the definitions, such as <code>BSD-GPL</code>, is also judged as REVIEW. A single permissive ID such as <code>MIT</code> or <code>Apache-2.0</code> is judged as PASS.</p>
 
     <div class="chapter-nav">
       <a href="vulnerability-analysis.html?lang=en">&larr; Previous: Vulnerability &amp; Risk Analysis</a>
