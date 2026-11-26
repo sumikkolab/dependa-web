@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://dependa.sumikkolab.com/manual/images/dashboard-en.png?v=2.0" alt="Dependa Dashboard" width="720" />
+  <img src="https://dependa.sumikkolab.com/manual/images/dashboard-en.png?v=2.0" alt="Dependa Home screen" width="720" />
 </p>
 
 <h1 align="center">Dependa</h1>
@@ -17,7 +17,7 @@
 <p align="center">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-blue" />
   <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10.0-purple" />
-  <img alt="Version" src="https://img.shields.io/badge/version-2.1.2.0-brightgreen" />
+  <img alt="Version" src="https://img.shields.io/badge/version-2.2.0.0-brightgreen" />
 </p>
 
 <p align="center">
@@ -45,6 +45,16 @@ Most existing tools focus on **detection and scanning**. But in real organizatio
 Many teams still manage OSS usage reviews using Excel, emails, and Word documents. There is no standard tool for this workflow. Dependa was created to fill that gap.
 
 > **Product category**: OSS Governance / SBOM Review Management Tool
+
+## v2.2.0.0 ([release date TBD])
+
+- The menu is now organized into five items: Home, Scan, Review, Policies, and Settings, and the screens were redesigned. Policies has three tabs: Decision criteria, License allow and deny list, and Exceptions.
+- Fixed some cases where dependencies were not read. Dependa now reads nested dependencies in npm lockfileVersion 1. In lockfileVersion 2 and 3, packages declared under an alias are checked by their real names. When a NuGet version variable cannot be resolved, the dependency is reported as not examined.
+- Fixed some displays where items that were not examined looked like "no problems" or zero findings.
+- Changed how exceptions apply. An exception with a version applies only to that version. It does not apply to a package with the same name in another ecosystem. A vulnerability exception with an empty advisory ID does not apply. Expiry or extension no longer widens a project-only exception.
+- The judgment and the command-line exit code can differ from the previous version for the same input. The exit code is 2 when a `--fail-on` condition (including the default `policy-fail`) is met because more dependencies are read or an exception no longer applies. With `not-assessed`, files such as `yarn.lock`, `pnpm-lock.yaml`, and `.fsproj` are recorded under "Entries that could not be read (not examined)" and can cause exit code 2. When two or more policies are saved and no default is set, the result is a warning.
+- Changed the SBOM judgment. A component whose license includes `UNLICENSED`, `Proprietary`, `BUSL-1.1`, `NOASSERTION`, or `NONE` is now High Risk. If you specify `review-high` in `--fail-on` of the `sbom` command, the exit code can differ from the previous version.
+- For a CycloneDX SBOM without vulnerability information (`vulnerabilities`), Dependa shows that vulnerabilities were not examined. The result of the `sbom` command is not `pass`; it is `warning` unless a failure condition is met. This change alone does not change the exit code.
 
 ## v2.1.2.0 (2026-11-19)
 
@@ -125,35 +135,35 @@ Executive summary with risk breakdown, review statistics, and action items. Self
 
 ---
 
-## Policy
+## Policies
 
 Define organization license rules: **Allowed / Need Approval / Prohibited**. Load templates, customize per license.
 
 <p align="center">
-  <img src="https://dependa.sumikkolab.com/manual/images/policy-builder-en.png?v=2.0" alt="Organization Policy" width="720" />
+  <img src="https://dependa.sumikkolab.com/manual/images/policy-builder-en.png?v=2.0" alt="License allow and deny list in Policies" width="720" />
   <br><sub>24 license rules — GPL prohibited, LGPL needs approval, MIT/Apache allowed</sub>
 </p>
 
 ---
 
-## Project Management
+## Project List on Home
 
 Track multiple SBOM reviews across projects. Each project records owner, last review date, component count, and risk summary.
 
 <p align="center">
-  <img src="https://dependa.sumikkolab.com/manual/images/projects-en.png?v=2.0" alt="Project Management" width="720" />
+  <img src="https://dependa.sumikkolab.com/manual/images/projects-en.png?v=2.0" alt="Project list on Home" width="720" />
   <br><sub>6 projects tracked — review history and risk counts at a glance</sub>
 </p>
 
 ---
 
-## Dashboard
+## Home
 
-Overview of all review activity: review counts, workflow status, policy compliance, and recent projects.
+Home shows the main metrics (Action required, High Risk, Pending approval, and Projects) and the project list. Select All metrics to see the other totals.
 
 <p align="center">
-  <img src="https://dependa.sumikkolab.com/manual/images/home-screen-en.png?v=2.0" alt="Dashboard" width="720" />
-  <br><sub>Dashboard — 11 reviews, 7 action required, 34 high risk across 6 projects</sub>
+  <img src="https://dependa.sumikkolab.com/manual/images/home-screen-en.png?v=2.0" alt="Home" width="720" />
+  <br><sub>Home — 11 reviews, 7 action required, 34 high risk across 6 projects</sub>
 </p>
 
 ---

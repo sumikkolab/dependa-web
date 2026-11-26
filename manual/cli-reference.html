@@ -68,8 +68,8 @@
     <h2>scan コマンドのオプション</h2>
     <table class="manual-table">
       <tr><th>オプション</th><th>説明</th></tr>
-      <tr><td><code>--path &lt;path&gt;</code></td><td>スキャン対象のプロジェクトフォルダのパス（必須）。</td></tr>
-      <tr><td><code>--output &lt;dir&gt;</code></td><td>レポートの出力先フォルダ。省略時はカレントフォルダの <code>reports</code> です（スキャン対象フォルダの下には書き込みません）。</td></tr>
+      <tr><td><code>--path &lt;path&gt;</code></td><td>スキャン対象のプロジェクトフォルダーのパス（必須）。</td></tr>
+      <tr><td><code>--output &lt;dir&gt;</code></td><td>レポートの出力先フォルダー。省略時はカレントフォルダーの <code>reports</code> です（スキャン対象フォルダーの下には書き込みません）。</td></tr>
       <tr><td><code>--lang &lt;ja|en&gt;</code></td><td>この実行だけの表示言語を指定します（設定は変更されません）。</td></tr>
       <tr><td><code>--accept-terms</code></td><td>利用規約に同意します（未同意のときに必要。同意済みなら何も書き込みません）。</td></tr>
       <tr><td><code>--verbose</code></td><td>依存関係の詳細一覧などを出力します。</td></tr>
@@ -83,7 +83,7 @@
       <tr><td><code>--overwrite</code></td><td>既存の出力文書を上書きします。</td></tr>
       <tr><td><code>--exceptions &lt;file&gt;</code></td><td>適用する例外ファイル（<code>dependa-exceptions.json</code> 形式）。<span class="pro-badge">Pro</span></td></tr>
       <tr><td><code>--policy &lt;file&gt;</code></td><td>適用するポリシーファイル（<code>dependa-policy.json</code> 形式）。<span class="pro-badge">Pro</span></td></tr>
-      <tr><td><code>--trust-repo-files</code></td><td>スキャン対象フォルダにある例外・ポリシーファイルを適用します。<span class="pro-badge">Pro</span></td></tr>
+      <tr><td><code>--trust-repo-files</code></td><td>スキャン対象フォルダーにある例外・ポリシーファイルを適用します。<span class="pro-badge">Pro</span></td></tr>
       <tr><td><code>--fail-on &lt;values&gt;</code></td><td>終了コード 2 にする条件（カンマ区切りまたは繰り返し。指定すると既定を置き換えます）。値: <code>critical</code>, <code>high</code>, <code>medium</code>, <code>low</code>（その重大度以上）, <code>prohibited-license</code>, <code>unknown-license</code>, <code>policy-fail</code>, <code>range-hit</code>, <code>not-assessed</code>, <code>none</code>。既定: <code>policy-fail</code></td></tr>
       <tr><td><code>--help</code>, <code>-h</code></td><td><code>scan</code> のヘルプを表示します。</td></tr>
     </table>
@@ -93,7 +93,7 @@
     <table class="manual-table">
       <tr><th>オプション</th><th>説明</th></tr>
       <tr><td><code>--format &lt;text|json&gt;</code></td><td><code>text</code>（既定）: 短い要約。<code>json</code>: 結果を JSON として標準出力へ。</td></tr>
-      <tr><td><code>--output &lt;dir&gt;</code></td><td><code>dependa-sbom-result.json</code> もこのフォルダに書き込みます。</td></tr>
+      <tr><td><code>--output &lt;dir&gt;</code></td><td><code>dependa-sbom-result.json</code> もこのフォルダーに書き込みます。</td></tr>
       <tr><td><code>--fail-on &lt;values&gt;</code></td><td>終了コード 2 にする条件。値: <code>critical</code>, <code>high</code>, <code>medium</code>, <code>low</code>, <code>review-high</code>, <code>not-examined</code>, <code>none</code>。既定: <code>critical,high</code></td></tr>
       <tr><td><code>--lang &lt;ja|en&gt;</code></td><td>この実行だけの表示言語を指定します。</td></tr>
       <tr><td><code>--accept-terms</code></td><td>利用規約に同意します。</td></tr>

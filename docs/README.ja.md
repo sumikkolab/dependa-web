@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://dependa.sumikkolab.com/manual/images/home-screen-ja.png?v=2.0" alt="Dependa ダッシュボード" width="720" />
+  <img src="https://dependa.sumikkolab.com/manual/images/home-screen-ja.png?v=2.0" alt="Dependa のホーム画面" width="720" />
 </p>
 
 <h1 align="center">Dependa</h1>
@@ -37,6 +37,16 @@
 多くのチームが今も Excel、メール、Word で OSS 利用レビューを管理しています。この業務を支援する標準ツールはありません。Dependa はこのギャップを埋めるために作られました。
 
 > **製品カテゴリ**: OSS ガバナンス / SBOM レビュー管理ツール
+
+## v2.2.0.0（【公開日未定】）
+
+- メニューを「ホーム」「スキャン」「レビュー」「ポリシー」「設定」の 5 項目に整理し、画面を見直しました。「ポリシー」には「判定の基準」「ライセンスの許可と禁止」「例外」の 3 つのタブがあります。
+- 依存の読み取りの漏れの一部を修正しました。npm の lockfileVersion 1 の入れ子の依存を読み取ります。lockfileVersion 2・3 で別名を指定したパッケージは、本来の名前で調べます。NuGet の版の変数で版を確定できない場合は「調べていません」と示します。
+- 調べていないものが「問題なし」や「0 件」に見える表示の一部を修正しました。
+- 例外の適用を変更しました。版を指定した例外は、その版にだけ適用します。エコシステムが異なる同名のパッケージには適用しません。アドバイザリ ID が空の脆弱性の例外は適用しません。期限切れや期限延長で、プロジェクトを限定した例外の適用先が広がらないようにしました。
+- 同じ入力でも、判定とコマンドラインの終了コードが前の版と変わる場合があります。読み取る依存が増えたことや、例外が適用されなくなったことで、`--fail-on` の条件（既定の `policy-fail` を含みます）に該当すると、終了コードは 2 になります。`not-assessed` を指定している場合は、`yarn.lock`、`pnpm-lock.yaml`、`.fsproj` などが「読み取れなかった入力(調べていません)」に記録され、終了コード 2 になることがあります。保存したポリシーが 2 件以上あり、既定が未設定の場合は、警告になります。
+- SBOM の判定を変更しました。ライセンスに `UNLICENSED`、`Proprietary`、`BUSL-1.1`、`NOASSERTION`、`NONE` を含むコンポーネントは、高リスクになります。`sbom` コマンドの `--fail-on` に `review-high` を指定している場合は、終了コードが前の版と変わることがあります。
+- 脆弱性情報（`vulnerabilities`）がない CycloneDX の SBOM は、脆弱性の有無を調べていないと示します。`sbom` コマンドの結果は `pass` にならず、ほかに不合格の条件がなければ `warning` になります。この変更だけでは終了コードは変わりません。
 
 ## v2.1.2.0（2026-11-19）
 
@@ -77,7 +87,7 @@ Dependa はスキャナではありません。OSS 利用の判断を記録し�
 
 ## インポートとリスク分析
 
-**CycloneDX**（1.2〜1.7）と **SPDX**（2.2〜2.3）の JSON を自動判定してインポート。またはフォルダスキャン（Python / NuGet / Node.js）。
+**CycloneDX**（1.2〜1.7）と **SPDX**（2.2〜2.3）の JSON を自動判定してインポート。またはフォルダースキャン（Python / NuGet / Node.js）。
 
 すべてのコンポーネントに **リスクレベル**（高リスク / リスクあり / 既知・通常）、リスク理由、推奨対応、根拠、確信度を付与。
 
@@ -122,35 +132,35 @@ Dependa はスキャナではありません。OSS 利用の判断を記録し�
 組織のライセンスルールを定義: **許可 / 要承認 / 禁止**。テンプレートから読み込み、カスタマイズ可能。
 
 <p align="center">
-  <img src="https://dependa.sumikkolab.com/manual/images/policy-builder-ja.png?v=2.0" alt="組織ポリシー" width="720" />
+  <img src="https://dependa.sumikkolab.com/manual/images/policy-builder-ja.png?v=2.0" alt="ポリシーの「ライセンスの許可と禁止」" width="720" />
   <br><sub>24 ルール — GPL 禁止、LGPL 要承認、MIT/Apache 許可</sub>
 </p>
 
 ---
 
-## プロジェクト管理
+## ホームのプロジェクト一覧
 
 複数の SBOM レビューをプロジェクト単位で管理。担当者、最終レビュー日、コンポーネント数、リスクサマリーを記録。
 
 <p align="center">
-  <img src="https://dependa.sumikkolab.com/manual/images/projects-ja.png?v=2.0" alt="プロジェクト管理" width="720" />
+  <img src="https://dependa.sumikkolab.com/manual/images/projects-ja.png?v=2.0" alt="ホームのプロジェクト一覧" width="720" />
   <br><sub>6 プロジェクトを管理 — レビュー履歴とリスク数を一覧</sub>
 </p>
 
 ---
 
-## ダッシュボード
+## ホーム
 
-全レビュー活動の概要: レビュー実績、ワークフロー状態、ポリシー状況、最近のプロジェクト。
+ホームには、主な集計（要対応・高リスク・承認待ち・プロジェクト）とプロジェクト一覧を表示します。ほかの集計は「すべての集計」で確認します。
 
 <p align="center">
-  <img src="https://dependa.sumikkolab.com/manual/images/home-screen-ja.png?v=2.0" alt="ダッシュボード" width="720" />
-  <br><sub>ダッシュボード — 11 レビュー、要対応 7、高リスク 34（6 プロジェクト）</sub>
+  <img src="https://dependa.sumikkolab.com/manual/images/home-screen-ja.png?v=2.0" alt="ホーム" width="720" />
+  <br><sub>ホーム — 11 レビュー、要対応 7、高リスク 34（6 プロジェクト）</sub>
 </p>
 
 ---
 
-## AI Governance（フォルダスキャンのみ）
+## AI Governance（フォルダースキャンのみ）
 
 - **AI BOM** — AI SDK・モデル設定・API キー・エンドポイントの棚卸し
 - **Excessive Agency 検出** — 過大権限・自動承認パターンの検出
