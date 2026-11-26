@@ -54,8 +54,8 @@
     <p>v2.0 のレビューワークフローと連携し、例外の承認状態もレビューステータスに反映されます。</p>
 
     <div class="screenshot">
-      <img src="images/exception-management-ja.png" alt="例外管理画面">
-      <div class="caption">例外管理画面 — 登録済み例外の一覧・ステータス・期限管理</div>
+      <img src="images/exception-management-ja.png" alt="ポリシーの「例外」タブ">
+      <div class="caption">「ポリシー」の「例外」タブ — 登録済み例外の一覧・ステータス・期限管理</div>
     </div>
 
     <h2>例外の登録方法</h2>
@@ -64,12 +64,12 @@
       <li>スキャンまたは SBOM インポートを実行します。</li>
       <li>脆弱性一覧またはライセンス一覧で、例外にしたい行を選択します。</li>
       <li>ヘッダ横の「例外登録」ボタンをクリックします。</li>
-      <li>ダイアログが開き、種別・エコシステム・パッケージ名・Advisory ID が自動入力されます。</li>
-      <li>理由、承認者、有効期間（日数）を入力し、「登録」をクリックします。</li>
+      <li>ダイアログが開き、種別・エコシステム・パッケージ名・アドバイザリ ID が自動入力されます。</li>
+      <li>適用先を確認し、理由、承認者、有効期間（日数）を入力して、「登録」をクリックします。</li>
     </ol>
 
-    <h3>例外管理ページから登録</h3>
-    <p>サイドメニューの「例外管理」から手動で登録することもできます。台帳管理用です。</p>
+    <h3>「例外」タブから登録</h3>
+    <p>左メニューの「ポリシー」を開き、「例外」タブの「例外を追加する」をクリックします。内容を入力して「例外を登録」をクリックします。台帳管理用です。</p>
 
     <h2>例外のライフサイクル</h2>
     <table>
@@ -82,9 +82,10 @@
 
     <h2>スコープ</h2>
     <ul>
-      <li><strong>プロジェクト個別</strong>（既定）— 特定のプロジェクトのみに適用されます。</li>
-      <li><strong>共通例外（Global）</strong> — 全プロジェクトに適用されます。慎重に使用してください。</li>
+      <li><strong>このプロジェクトだけ</strong> — 特定のプロジェクトにのみ適用されます。</li>
+      <li><strong>すべてのプロジェクト</strong> — 全プロジェクトに適用されます。慎重に使用してください。</li>
     </ul>
+    <p>登録するときに適用先を選びます。適用先のプロジェクトが分からない場合は未選択になり、選ぶまで登録できません。版を指定した例外は、その版にだけ適用されます。</p>
 
     <h2>例外の反映</h2>
     <ul>
@@ -94,11 +95,11 @@
       <li><strong>CSV</strong> — ExceptionStatus 列に Applied (Project) / Applied (Global) が出力されます。</li>
     </ul>
 
-    <h2>例外管理ページの操作</h2>
+    <h2>「例外」タブの操作</h2>
     <ul>
-      <li><strong>取り消し</strong> — 選択した例外を Revoked に変更します。</li>
-      <li><strong>期限延長</strong> — 選択した例外の期限を延長します（旧例外は Revoke され、新しい例外が作成されます）。</li>
-      <li><strong>更新</strong> — 期限切れの自動検出と一覧の再読み込みを行います。</li>
+      <li><strong>取り消し</strong> — 行を選んでから実行します。選択した例外を Revoked に変更します。</li>
+      <li><strong>期限延長</strong> — 行を選んでから実行します。選択した例外の期限を延長します（旧例外は Revoke され、新しい例外が作成されます）。</li>
+      <li><strong>一覧を再読み込み</strong> — 期限切れの自動検出と一覧の再読み込みを行います。</li>
     </ul>
 
     <h2>保存形式</h2>
@@ -125,8 +126,8 @@
     <p>In v2.0, exceptions integrate with the review workflow, and exception approval status is reflected in the review status.</p>
 
     <div class="screenshot">
-      <img src="images/exception-management-en.png" alt="Exception Management Screen">
-      <div class="caption">Exception management screen — registered exceptions, status, and expiration tracking</div>
+      <img src="images/exception-management-en.png" alt="Exceptions tab in Policies">
+      <div class="caption">"Exceptions" tab in Policies — registered exceptions, status, and expiration tracking</div>
     </div>
 
     <h2>Registering Exceptions</h2>
@@ -136,11 +137,11 @@
       <li>Select a row in the Vulnerabilities or Licenses list.</li>
       <li>Click the "Register Exception" button next to the section header.</li>
       <li>A dialog opens with Type, Ecosystem, Package, and Advisory ID pre-filled.</li>
-      <li>Enter Reason, Approved By, and Expires (days), then click "Register".</li>
+      <li>Check the scope, enter Reason, Approved By, and Expires (days), then click "Register".</li>
     </ol>
 
-    <h3>From Exception Management Page</h3>
-    <p>You can also register exceptions manually from the "Exceptions" page in the sidebar. This is useful for ledger management.</p>
+    <h3>From the Exceptions Tab</h3>
+    <p>Select "Policies" in the left menu, open the "Exceptions" tab, and select "Add an exception". Enter the details, then select "Register Exception". This is useful for ledger management.</p>
 
     <h2>Exception Lifecycle</h2>
     <table>
@@ -153,9 +154,10 @@
 
     <h2>Scope</h2>
     <ul>
-      <li><strong>Project</strong> (default) — applies only to the specific project.</li>
-      <li><strong>Global</strong> — applies to all projects. Use with caution.</li>
+      <li><strong>This project only</strong> — applies only to the specific project.</li>
+      <li><strong>All projects</strong> — applies to all projects. Use with caution.</li>
     </ul>
+    <p>You choose the scope when you register an exception. When the project is unknown, no scope is selected, and you cannot register until you choose one. An exception with a version applies only to that version.</p>
 
     <h2>Reflection in Results</h2>
     <ul>
@@ -165,11 +167,11 @@
       <li><strong>CSV</strong> — ExceptionStatus column shows Applied (Project) / Applied (Global).</li>
     </ul>
 
-    <h2>Exception Page Operations</h2>
+    <h2>Exceptions Tab Operations</h2>
     <ul>
-      <li><strong>Revoke</strong> — changes selected exception to Revoked status.</li>
-      <li><strong>Extend</strong> — extends the expiry (old exception is revoked, new one created).</li>
-      <li><strong>Refresh</strong> — auto-expires outdated entries and reloads the list.</li>
+      <li><strong>Revoke</strong> — select a row first. Changes the selected exception to Revoked status.</li>
+      <li><strong>Extend</strong> — select a row first. Extends the expiry (old exception is revoked, new one created).</li>
+      <li><strong>Reload list</strong> — auto-expires outdated entries and reloads the list.</li>
     </ul>
 
     <h2>Storage</h2>

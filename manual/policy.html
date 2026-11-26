@@ -46,17 +46,17 @@
       <a href="../support.html">サポート</a>
     </div>
 
-    <h1>ポリシー設定と判定記録</h1>
+    <h1>ポリシーと判定記録</h1>
     <p class="subtitle">組織のルールに基づいて OSS 利用を審査する（v2.0）</p>
 
     <h2>概要</h2>
     <p>Dependa のポリシー機能は、OSS の検出結果に対して「組織としてどう判断するか」を設定し、その判定理由を記録・共有するための仕組みです。</p>
     <p>単なる検出ではなく、<strong>なぜその判定になったか</strong>を説明できるレポートを生成します。v2.0 ではポリシーアクションの用語が更新されました。</p>
 
-    <h2>ポリシー設定（Policy Builder）</h2>
-    <p>左メニューの「ポリシー」から設定画面を開きます。</p>
-    <img src="images/policy-builder-ja.png" alt="ポリシー設定画面" style="max-width:100%;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin:16px 0;" />
-    <div class="caption">ポリシー設定画面</div>
+    <h2>判定の基準</h2>
+    <p>左メニューの「ポリシー」を開き、「判定の基準」タブを選択します。この設定は、Pro 版で、既定のポリシーのときにスキャンに適用されます。</p>
+    <img src="images/policy-builder-ja.png" alt="ポリシーの「判定の基準」タブ" style="max-width:100%;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin:16px 0;" />
+    <div class="caption">「ポリシー」の「判定の基準」タブ</div>
 
     <h3>ステップ 1: テンプレートを選ぶ</h3>
     <p>「テンプレートを適用」をクリックすると、選択したテンプレートのルールがプレビューに反映されます。</p>
@@ -90,11 +90,17 @@
 
     <h3>ステップ 3: 保存と既定設定 <span class="pro-badge">Pro</span></h3>
     <ol>
-      <li>「ポリシー名」を入力して「保存」をクリック</li>
+      <li>「ポリシー名」を入力して「選んだテンプレートを保存」をクリック</li>
       <li>「既定に設定」をクリックすると、次回以降のスキャンでこのポリシーが自動的に適用されます</li>
     </ol>
     <div class="info-box">
       <p>ポリシーが1件だけ保存されている場合は、「既定に設定」をしなくても自動的にスキャン時に適用されます。</p>
+    </div>
+
+    <h2>ライセンスの許可と禁止</h2>
+    <p>「ポリシー」の「ライセンスの許可と禁止」タブでは、ライセンスごとのルールを登録します。「初期テンプレート投入」か「ルール追加」で登録できます。</p>
+    <div class="info-box">
+      <p>この設定は、プロジェクトのレポート（HTML・PDF）の作成と、ホームの集計に使われます。スキャンの判定には適用されません。</p>
     </div>
 
     <h2>ポリシー判定記録</h2>
@@ -108,7 +114,7 @@
       <tr><td>パッケージ</td><td>対象パッケージ名</td></tr>
       <tr><td>リスク</td><td>リスクレベル（High Risk / Risk / Known-Normal）</td></tr>
       <tr><td>レビュー結果</td><td>レビュー担当者の判定結果</td></tr>
-      <tr><td>ポリシー判定</td><td>組織ポリシーによる判定（許可 / 要承認 / 禁止 / 制限なし）</td></tr>
+      <tr><td>ポリシー判定</td><td>ポリシーによる判定（許可 / 要承認 / 禁止 / 制限なし）</td></tr>
       <tr><td>理由</td><td>判定の根拠（RiskReason と RecommendedAction を含む）</td></tr>
     </table>
 
@@ -119,7 +125,7 @@
       <tr><td style="color:#d97706;font-weight:600;">要承認</td><td>利用前に承認が必要と設定されている</td></tr>
       <tr><td style="color:#16a34a;">許可</td><td>利用に問題なしと設定されている</td></tr>
       <tr><td style="color:#718096;">—（制限なし）</td><td>ポリシーは適用されているが、このパッケージに該当するルールがない。特に制限なし</td></tr>
-      <tr><td style="color:#718096;">—（ポリシー未設定）</td><td>組織ポリシーが設定されていない</td></tr>
+      <tr><td style="color:#718096;">—（ポリシー未設定）</td><td>ポリシーが設定されていない</td></tr>
     </table>
 
     <h2>レビューステータスとの連携</h2>
@@ -153,10 +159,10 @@
     <p>Dependa's policy feature lets you define how your organization evaluates OSS dependencies, and records the judgment with its reasoning for review and sharing.</p>
     <p>Move beyond detection — generate reports that explain <strong>why each decision was made</strong>. In v2.0, policy action terminology has been updated.</p>
 
-    <h2>Policy Builder</h2>
-    <p>Open the Policy Builder from the "Policy" menu on the left sidebar.</p>
-    <img src="images/policy-builder-en.png" alt="Policy Builder" style="max-width:100%;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin:16px 0;" />
-    <div class="caption">Policy Builder</div>
+    <h2>Decision criteria</h2>
+    <p>Select "Policies" in the left menu, then select the "Decision criteria" tab. These settings apply to scans in the Pro edition when the default policy is used.</p>
+    <img src="images/policy-builder-en.png" alt="Decision criteria tab in Policies" style="max-width:100%;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin:16px 0;" />
+    <div class="caption">"Decision criteria" tab in Policies</div>
 
     <h3>Step 1: Choose a Template</h3>
     <p>Click "Apply Template" to load a pre-configured rule set.</p>
@@ -190,11 +196,17 @@
 
     <h3>Step 3: Save and Set as Default <span class="pro-badge">Pro</span></h3>
     <ol>
-      <li>Enter a policy name and click "Save"</li>
+      <li>Enter a policy name and click "Save selected template"</li>
       <li>Click "Set as Default" to apply this policy automatically in future scans</li>
     </ol>
     <div class="info-box">
       <p>If only one policy is saved, it will be automatically applied even without clicking "Set as Default".</p>
+    </div>
+
+    <h2>License allow and deny list</h2>
+    <p>On the "License allow and deny list" tab in Policies, you register a rule for each license. Use "Load Defaults" or "Add Rule".</p>
+    <div class="info-box">
+      <p>These rules are used for project reports (HTML, PDF) and the Home totals. They are not applied to scan judgments.</p>
     </div>
 
     <h2>Policy Judgments</h2>
@@ -208,7 +220,7 @@
       <tr><td>Package</td><td>Package name</td></tr>
       <tr><td>Risk</td><td>Risk level (High Risk / Risk / Known-Normal)</td></tr>
       <tr><td>Review Result</td><td>Reviewer's assessment</td></tr>
-      <tr><td>Policy Action</td><td>Organization policy judgment (Allowed / NeedApproval / Prohibited / No restriction)</td></tr>
+      <tr><td>Policy Action</td><td>Policy judgment (Allowed / NeedApproval / Prohibited / No restriction)</td></tr>
       <tr><td>Reason</td><td>Why this judgment was made (includes RiskReason and RecommendedAction)</td></tr>
     </table>
 

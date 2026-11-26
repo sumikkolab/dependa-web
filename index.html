@@ -151,8 +151,8 @@
     </div>
 
     <div class="screenshot">
-      <img src="manual/images/home-screen-ja.png" alt="Dependa ダッシュボード">
-      <div class="caption">ダッシュボード — レビュー実績・ワークフロー状態・ポリシー状況を一覧</div>
+      <img src="manual/images/home-screen-ja.png" alt="Dependa ホーム">
+      <div class="caption">ホーム — 主な集計とプロジェクト一覧を表示</div>
     </div>
 
     <h2>こんな方に</h2>
@@ -160,7 +160,7 @@
       <tr><th>役割</th><th>使う場面</th><th>今の方法</th><th>Dependa で</th></tr>
       <tr><td>情報システム部門</td><td>OSS 利用申請のレビュー</td><td>Excel で一覧管理</td><td>レビュー画面で一元管理</td></tr>
       <tr><td>セキュリティ担当</td><td>脆弱性・ライセンスの確認</td><td>スキャン結果を目視</td><td>リスク分類 + 推奨対応を自動提示</td></tr>
-      <tr><td>法務・コンプライアンス</td><td>ライセンス利用可否の確認</td><td>ライセンス表を手動照合</td><td>ポリシー設定で組織ルールを適用</td></tr>
+      <tr><td>法務・コンプライアンス</td><td>ライセンス利用可否の確認</td><td>ライセンス表を手動照合</td><td>ポリシーで組織ルールを適用</td></tr>
       <tr><td>開発リーダー</td><td>OSS 採用の判断</td><td>個別に調査</td><td>リスク理由 + 根拠で判断材料を整理</td></tr>
       <tr><td>監査対応</td><td>SBOM 提出・説明</td><td>Word でレポート作成</td><td>HTML レポートを自動出力</td></tr>
       <tr><td>ベンダー管理</td><td>納品物の SBOM 確認</td><td>確認手段がない</td><td>SBOM インポート → レビュー → 記録</td></tr>
@@ -225,6 +225,10 @@
         <h3>v2.1.2.0（2026-11-19）</h3>
         <p>Pro へのアップグレードで表示される「プランを選択」画面の表示を改善しました。同梱の定義データは v2.1.1.0 と同じ（バージョン 2026.11.08）です。</p>
       </div>
+      <div class="feature-card">
+        <h3>v2.2.0.0（【公開日未定】）</h3>
+        <p>メニューを「ホーム」「スキャン」「レビュー」「ポリシー」「設定」の 5 項目に整理し、画面を見直しました。依存の読み取りの漏れと、調べていないものが問題なしに見える表示の一部を修正しました。例外の適用のされ方と、判定やコマンドラインの終了コードは、前の版と変わる場合があります。詳しくは<a href="manual/">ユーザーマニュアル</a>をご覧ください。</p>
+      </div>
     </div>
 
     <div class="screenshot">
@@ -243,13 +247,13 @@
     </div>
 
     <div class="screenshot">
-      <img src="manual/images/policy-builder-ja.png" alt="組織ポリシー">
-      <div class="caption">組織ポリシー — ライセンスごとに許可 / 要承認 / 禁止を設定</div>
+      <img src="manual/images/policy-builder-ja.png" alt="ポリシーの「ライセンスの許可と禁止」">
+      <div class="caption">ポリシー（ライセンスの許可と禁止） — ライセンスごとに許可 / 要承認 / 禁止を設定</div>
     </div>
 
     <div class="screenshot">
-      <img src="manual/images/projects-ja.png" alt="プロジェクト管理">
-      <div class="caption">プロジェクト管理 — 複数プロジェクトのレビュー履歴を一元管理</div>
+      <img src="manual/images/projects-ja.png" alt="ホームのプロジェクト一覧">
+      <div class="caption">ホームのプロジェクト一覧 — 複数プロジェクトのレビュー履歴を一元管理</div>
     </div>
 
     <h2>Free / Pro</h2>
@@ -355,8 +359,8 @@
     </div>
 
     <div class="screenshot">
-      <img src="manual/images/dashboard-en.png" alt="Dependa Dashboard">
-      <div class="caption">Dashboard — review counts, workflow status, policy compliance at a glance</div>
+      <img src="manual/images/dashboard-en.png" alt="Dependa Home">
+      <div class="caption">Home — key metrics and the project list at a glance</div>
     </div>
 
     <h2>Who Is This Tool For?</h2>
@@ -364,7 +368,7 @@
       <tr><th>Role</th><th>Use Case</th><th>Current Method</th><th>With Dependa</th></tr>
       <tr><td>IT / Security</td><td>OSS usage review</td><td>Excel spreadsheets</td><td>Unified review screen</td></tr>
       <tr><td>Security teams</td><td>Vulnerability & license check</td><td>Manual scan review</td><td>Risk classification + recommended actions</td></tr>
-      <tr><td>Legal / Compliance</td><td>License usage decisions</td><td>Manual license lookup</td><td>Organization policy rules</td></tr>
+      <tr><td>Legal / Compliance</td><td>License usage decisions</td><td>Manual license lookup</td><td>Apply your rules in Policies</td></tr>
       <tr><td>Engineering leads</td><td>OSS adoption decisions</td><td>Ad-hoc research</td><td>Risk reasons + evidence</td></tr>
       <tr><td>Audit preparation</td><td>SBOM documentation</td><td>Word reports</td><td>Auto-generated HTML reports</td></tr>
       <tr><td>Vendor management</td><td>Reviewing delivered SBOMs</td><td>No standard tool</td><td>Import → Review → Record</td></tr>
@@ -429,6 +433,10 @@
         <h3>v2.1.2.0 (2026-11-19)</h3>
         <p>Improved the layout of the "Choose Your Plan" screen shown when you upgrade to Pro. The bundled definition data is the same as in v2.1.1.0 (version 2026.11.08).</p>
       </div>
+      <div class="feature-card">
+        <h3>v2.2.0.0 ([release date TBD])</h3>
+        <p>The menu is now organized into five items (Home, Scan, Review, Policies, and Settings), and the screens were redesigned. Fixed some cases where dependencies were not read, and some displays where items that were not examined looked like no problems. How exceptions apply, the judgment, and the command-line exit code can differ from the previous version. For details, see the <a href="manual/?lang=en">User Manual</a>.</p>
+      </div>
     </div>
 
     <div class="screenshot">
@@ -447,13 +455,13 @@
     </div>
 
     <div class="screenshot">
-      <img src="manual/images/policy-builder-en.png" alt="Organization Policy">
-      <div class="caption">Organization Policy — Allowed / Need Approval / Prohibited per license</div>
+      <img src="manual/images/policy-builder-en.png" alt="License allow and deny list in Policies">
+      <div class="caption">Policies (License allow and deny list) — Allowed / Need Approval / Prohibited per license</div>
     </div>
 
     <div class="screenshot">
-      <img src="manual/images/projects-en.png" alt="Project Management">
-      <div class="caption">Project Management — track review history across multiple projects</div>
+      <img src="manual/images/projects-en.png" alt="Project list on Home">
+      <div class="caption">Project list on Home — track review history across multiple projects</div>
     </div>
 
     <h2>Free / Pro</h2>
