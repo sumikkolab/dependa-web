@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ポリシー設定・判定 | Dependa マニュアル — Sumikko Lab</title>
-<meta name="description" content="Dependa のポリシー設定と判定機能。組織のOSS利用ポリシーに基づく自動判定ルールの設定方法を解説します。">
+<title>ポリシーと判定記録 | Dependa マニュアル — Sumikko Lab</title>
+<meta name="description" content="Dependa のポリシーと判定機能。組織のOSS利用ポリシーに基づく自動判定ルールの設定方法を解説します。">
 <link rel="alternate" hreflang="ja" href="https://dependa.sumikkolab.com/manual/policy.html">
 <link rel="alternate" hreflang="en" href="https://dependa.sumikkolab.com/manual/policy.html?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://dependa.sumikkolab.com/manual/policy.html">
 <link rel="canonical" href="https://dependa.sumikkolab.com/manual/policy.html">
-<meta property="og:title" content="ポリシー設定・判定 | Dependa マニュアル — Sumikko Lab">
-<meta property="og:description" content="Dependa のポリシー設定と判定機能。組織のOSS利用ポリシーに基づく自動判定ルールの設定方法を解説します。">
+<meta property="og:title" content="ポリシーと判定記録 | Dependa マニュアル — Sumikko Lab">
+<meta property="og:description" content="Dependa のポリシーと判定機能。組織のOSS利用ポリシーに基づく自動判定ルールの設定方法を解説します。">
 <meta property="og:url" content="https://dependa.sumikkolab.com/manual/policy.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
@@ -23,10 +23,10 @@
 (function () {
   var en = new URLSearchParams(location.search).get('lang') === 'en';
   if (!en) return;
-  document.title = 'Policy Settings & Judgments | Dependa Manual — Sumikko Lab';
-  document.querySelector('meta[name="description"]').content = 'Policy settings and judgments in Dependa: how to set automatic judgment rules based on the OSS usage policy of an organization.';
-  document.querySelector('meta[property="og:title"]').content = 'Policy Settings & Judgments | Dependa Manual — Sumikko Lab';
-  document.querySelector('meta[property="og:description"]').content = 'Policy settings and judgments in Dependa: how to set automatic judgment rules based on the OSS usage policy of an organization.';
+  document.title = 'Policies & Judgments | Dependa Manual — Sumikko Lab';
+  document.querySelector('meta[name="description"]').content = 'Policies and judgments in Dependa: how to set automatic judgment rules based on the OSS usage policy of an organization.';
+  document.querySelector('meta[property="og:title"]').content = 'Policies & Judgments | Dependa Manual — Sumikko Lab';
+  document.querySelector('meta[property="og:description"]').content = 'Policies and judgments in Dependa: how to set automatic judgment rules based on the OSS usage policy of an organization.';
   document.querySelector('meta[property="og:url"]').content = 'https://dependa.sumikkolab.com/manual/policy.html?lang=en';
   document.querySelector('meta[property="og:locale"]').content = 'en_US';
 })();
@@ -152,7 +152,7 @@
       <a href="../support.html">Support</a>
     </div>
 
-    <h1>Policy Settings &amp; Judgments</h1>
+    <h1>Policies &amp; Judgments</h1>
     <p class="subtitle">Review OSS usage based on your organization's rules (v2.0)</p>
 
     <h2>Overview</h2>
@@ -231,7 +231,7 @@
       <tr><td style="color:#d97706;font-weight:600;">NeedApproval</td><td>Approval required before use per policy configuration</td></tr>
       <tr><td style="color:#16a34a;">Allowed</td><td>No restrictions per policy</td></tr>
       <tr><td style="color:#718096;">-- (No restriction)</td><td>Policy is applied, but no matching rule for this package</td></tr>
-      <tr><td style="color:#718096;">-- (No policy)</td><td>No organization policy has been configured</td></tr>
+      <tr><td style="color:#718096;">-- (No policy)</td><td>No policy has been configured</td></tr>
     </table>
 
     <h2>Integration with Review Workflow</h2>

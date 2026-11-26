@@ -85,10 +85,10 @@
       <li><strong>公式ページへのリンク</strong> — CycloneDX 1.7 SBOM の <code>expressionDetails</code> に URL がある場合、内訳ライセンスを公式ページへの控えめなリンクとして表示します。</li>
       <li><strong>「宣言 / 確認済」ラベル</strong> — CycloneDX 1.6+ の <code>acknowledgement</code> を読み取り、ライセンス情報の出所（SBOM 提供者の宣言か、解析ツールによる確認か）を区別表示します。</li>
     </ul>
-    <p>Pro レポート（フォルダスキャン後の HTML）でも、ライセンス分類の disclaimer・要確認バッジ・理由表示が反映されています。さらに「より詳細な内訳・出所・公式リンクは、SBOM ファイル（提供されている場合）を SBOM レビュー機能で読み込むことで確認できます」というガイドが末尾に表示されます。</p>
+    <p>Pro レポート（フォルダースキャン後の HTML）でも、ライセンス分類の disclaimer・要確認バッジ・理由表示が反映されています。さらに「より詳細な内訳・出所・公式リンクは、SBOM ファイル（提供されている場合）を SBOM レビュー機能で読み込むことで確認できます」というガイドが末尾に表示されます。</p>
 
     <h2>スキャン結果レポートの保存</h2>
-    <p>フォルダスキャン後の「スキャン結果レポート」ボタンをクリックすると、保存先を指定するダイアログが表示されます。デフォルトのファイル名は <code>{年月日}-{プロジェクト名}-{jp または en}.html</code> 形式で、複数プロジェクトを保存しても区別が容易です（例: <code>20260501-myproject-jp.html</code>）。</p>
+    <p>フォルダースキャン後のスキャン画面では、「レポートを開く」でレポートを直接開き、「保存先を開く」で出力先のフォルダーを開きます。レビュー画面の「スキャン結果レポート」ボタンをクリックすると、保存先を指定するダイアログが表示されます。デフォルトのファイル名は <code>{年月日}-{プロジェクト名}-{jp または en}.html</code> 形式で、複数プロジェクトを保存しても区別が容易です（例: <code>20260501-myproject-jp.html</code>）。</p>
 
     <h2>Free 版と Pro 版のレポートの違い</h2>
     <table class="manual-table">
@@ -116,8 +116,8 @@
     </ul>
 
     <h2>出力先</h2>
-    <p>レポートと SBOM は出力先フォルダに固定名のファイルとして出力されます。画面からの実行では <code>%LocalAppData%\Dependa\reports</code>、CLI では <code>--output</code> で指定したフォルダ（省略時はカレントフォルダの <code>reports</code>）です。スキャン対象フォルダの下には書き込みません。</p>
-    <pre><code>{出力先フォルダ}/
+    <p>レポートと SBOM は出力先フォルダーに固定名のファイルとして出力されます。画面からの実行では <code>%LocalAppData%\Dependa\reports</code>、CLI では <code>--output</code> で指定したフォルダー（省略時はカレントフォルダーの <code>reports</code>）です。スキャン対象フォルダーの下には書き込みません。</p>
+    <pre><code>{出力先フォルダー}/
   reports/
     index.html                        ← HTML レポート
     sbom.cdx.json                     ← CycloneDX SBOM</code></pre>
@@ -128,7 +128,7 @@
 
     <div class="chapter-nav">
       <a href="license-analysis.html">&larr; 前へ: ライセンス分析</a>
-      <a href="policy.html">次へ: ポリシー設定 &rarr;</a>
+      <a href="policy.html">次へ: ポリシー &rarr;</a>
     </div>
   </div>
 
@@ -181,7 +181,7 @@
     <p>The Pro report (generated after a folder scan) also reflects the classification disclaimer, "Review required" badge, and reason label. A guide note at the end states: "If a CycloneDX 1.7+ SBOM file is available, the SBOM review feature provides additional detail such as license breakdown, source attribution, and official links."</p>
 
     <h2>Saving Scan Result Reports</h2>
-    <p>Clicking the "Scan Result Report" button after a folder scan now opens a Save dialog. The default file name follows the pattern <code>{yyyyMMdd}-{project-name}-{jp or en}.html</code>, making it easy to keep results from multiple projects organized (for example, <code>20260501-myproject-en.html</code>).</p>
+    <p>After a folder scan, "Open report" on the Scan screen opens the report directly, and "Open folder" opens the output folder. Selecting the "Scan Result Report" button on the Review screen opens a Save dialog. The default file name follows the pattern <code>{yyyyMMdd}-{project-name}-{jp or en}.html</code>, making it easy to keep results from multiple projects organized (for example, <code>20260501-myproject-en.html</code>).</p>
 
     <h2>Free vs Pro Report Differences</h2>
     <table class="manual-table">
@@ -221,7 +221,7 @@
 
     <div class="chapter-nav">
       <a href="license-analysis.html?lang=en">&larr; Previous: License Analysis</a>
-      <a href="policy.html?lang=en">Next: Policy Settings &rarr;</a>
+      <a href="policy.html?lang=en">Next: Policies &rarr;</a>
     </div>
   </div>
 

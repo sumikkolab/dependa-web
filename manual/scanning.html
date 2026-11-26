@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SBOMインポート・フォルダスキャン | Dependa マニュアル — Sumikko Lab</title>
-<meta name="description" content="Dependa のSBOMインポートとフォルダスキャン機能。CycloneDX/SPDX形式のSBOM読み込みとプロジェクトフォルダのスキャン方法を解説します。">
+<title>SBOMインポート・フォルダースキャン | Dependa マニュアル — Sumikko Lab</title>
+<meta name="description" content="Dependa のSBOMインポートとフォルダースキャン機能。CycloneDX/SPDX形式のSBOM読み込みとプロジェクトフォルダーのスキャン方法を解説します。">
 <link rel="alternate" hreflang="ja" href="https://dependa.sumikkolab.com/manual/scanning.html">
 <link rel="alternate" hreflang="en" href="https://dependa.sumikkolab.com/manual/scanning.html?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://dependa.sumikkolab.com/manual/scanning.html">
 <link rel="canonical" href="https://dependa.sumikkolab.com/manual/scanning.html">
-<meta property="og:title" content="SBOMインポート・フォルダスキャン | Dependa マニュアル — Sumikko Lab">
-<meta property="og:description" content="Dependa のSBOMインポートとフォルダスキャン機能。CycloneDX/SPDX形式のSBOM読み込みとプロジェクトフォルダのスキャン方法を解説します。">
+<meta property="og:title" content="SBOMインポート・フォルダースキャン | Dependa マニュアル — Sumikko Lab">
+<meta property="og:description" content="Dependa のSBOMインポートとフォルダースキャン機能。CycloneDX/SPDX形式のSBOM読み込みとプロジェクトフォルダーのスキャン方法を解説します。">
 <meta property="og:url" content="https://dependa.sumikkolab.com/manual/scanning.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
@@ -46,21 +46,21 @@
       <a href="../support.html">サポート</a>
     </div>
 
-    <h1>Chapter 2: SBOM インポートとフォルダスキャン</h1>
-    <p class="subtitle">CycloneDX / SPDX のインポート、フォルダスキャンによる依存検出</p>
+    <h1>Chapter 2: SBOM インポートとフォルダースキャン</h1>
+    <p class="subtitle">CycloneDX / SPDX のインポート、フォルダースキャンによる依存検出</p>
 
     <h2>v2.0 の 2 つの入力方法</h2>
     <p>Dependa v2.0 では、以下の 2 つの方法で依存関係を読み込めます。</p>
     <table class="manual-table">
       <tr><th>方法</th><th>説明</th></tr>
       <tr><td>SBOM インポート</td><td>既存の SBOM ファイル（CycloneDX JSON / SPDX JSON）を直接インポートします。形式は自動判別されます。</td></tr>
-      <tr><td>フォルダスキャン</td><td>プロジェクトフォルダを指定してスキャンし、依存定義ファイルから SBOM を生成します。</td></tr>
+      <tr><td>フォルダースキャン</td><td>プロジェクトフォルダーを指定してスキャンし、依存定義ファイルから SBOM を生成します。</td></tr>
     </table>
 
     <h2>SBOM インポート</h2>
     <ol>
-      <li>左側のナビゲーションから「SBOM / スキャン」画面を開きます。</li>
-      <li>「SBOM を開く」ボタンをクリックし、SBOM ファイルを選択します。</li>
+      <li>左メニューの「ホーム」を開きます。</li>
+      <li>「SBOM を開く」ボタンをクリックし、SBOM ファイルを選択します。「レビュー」の「SBOM ファイルを開く」からも開けます。</li>
       <li>Dependa が CycloneDX と SPDX を自動判別し、インポートします。</li>
       <li>インポート完了後、レビュー対象のパッケージ一覧が表示されます。</li>
     </ol>
@@ -75,12 +75,11 @@
       <p>記録されたバージョンから変わったコンポーネントは未確認に数え、「版が変わりました」と表示します。以前の判断の記録は残ります。</p>
     </div>
 
-    <h2>フォルダスキャンの実行方法</h2>
+    <h2>フォルダースキャンの実行方法</h2>
     <ol>
-      <li>左側のナビゲーションから「SBOM / スキャン」画面を開きます。</li>
-      <li>「フォルダスキャン」タブを選択します。</li>
-      <li>スキャン対象のプロジェクトフォルダのパスを入力するか、「フォルダを選択」ボタンでフォルダを指定します。</li>
-      <li>「スキャン」ボタンをクリックすると、分析が開始されます。スキャン中はロックオーバーレイが表示され、進捗バーで状況を確認できます。</li>
+      <li>左メニューの「スキャン」を開きます。</li>
+      <li>「対象パス」にスキャン対象のプロジェクトフォルダーのパスを入力するか、「参照…」ボタンでフォルダーを指定します。</li>
+      <li>「スキャン開始」ボタンをクリックすると、分析が開始されます。スキャン中はロックオーバーレイが表示され、進捗バーで状況を確認できます。</li>
       <li>スキャンが完了すると、結果がサマリカードとデータグリッドで表示されます。</li>
     </ol>
 
@@ -102,7 +101,7 @@
     <div class="info-box">
       <p>次のものは読み取らず、スキャン結果の「読み取れなかった入力(調べていません)」に記録します。<code>--fail-on not-assessed</code> を指定すると、記録があるときに CLI は終了コード 2 を返します。</p>
       <ul>
-        <li>Python で解析元にしなかった、ルートフォルダにある別の依存ファイル（ロックファイルを解析元にしたときのプロジェクト定義ファイルを除きます）</li>
+        <li>Python で解析元にしなかった、ルートフォルダーにある別の依存ファイル（ロックファイルを解析元にしたときのプロジェクト定義ファイルを除きます）</li>
         <li>Node.js の依存定義にある <code>npm:</code>、<code>workspace:</code>、<code>github:</code> の参照と、読まない節（<code>optionalDependencies</code>、<code>peerDependencies</code>）</li>
         <li>Python のプロジェクト定義で読まない節（開発用の依存グループ、ビルド時に決まる依存など）</li>
       </ul>
@@ -173,8 +172,8 @@
 
     <h2>SBOM Import</h2>
     <ol>
-      <li>Open the "SBOM / Scan" screen from the navigation bar on the left.</li>
-      <li>Click "Open SBOM" and select your SBOM file.</li>
+      <li>Select "Home" in the left menu.</li>
+      <li>Select "Open SBOM" and choose your SBOM file. You can also use "Open SBOM File" on the "Review" screen.</li>
       <li>Dependa auto-detects CycloneDX vs SPDX format and imports it.</li>
       <li>After import, the list of packages for review is displayed.</li>
     </ol>
@@ -191,10 +190,9 @@
 
     <h2>How to Run a Folder Scan</h2>
     <ol>
-      <li>Open the "SBOM / Scan" screen from the navigation bar on the left.</li>
-      <li>Select the "Folder Scan" tab.</li>
-      <li>Enter the path to your project folder or click "Select Folder" to browse.</li>
-      <li>Click the "Scan" button to start the analysis. A scan lock overlay is displayed during scanning with a progress bar showing status.</li>
+      <li>Select "Scan" in the left menu.</li>
+      <li>Enter the path to your project folder in "Target Path", or select "Browse…" to choose the folder.</li>
+      <li>Select "Start Scan" to start the analysis. A scan lock overlay is displayed during scanning with a progress bar showing status.</li>
       <li>Once complete, results are displayed as summary cards and data grids.</li>
     </ol>
 

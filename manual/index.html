@@ -55,7 +55,7 @@
       <li>依存の読み取りの漏れの一部を修正しました。npm の lockfileVersion 1 の入れ子の依存と、別名で指定したパッケージを読み取ります。NuGet の版の変数で版を確定できない場合は「調べていません」と示します。</li>
       <li>調べていないものが「問題なし」や「0 件」に見える表示の一部を修正しました。</li>
       <li>例外の適用を変更しました。版を指定した例外は、その版にだけ適用します。エコシステムが異なる同名のパッケージには適用しません。アドバイザリ ID が空の脆弱性の例外は適用しません。期限切れや期限延長で、プロジェクトを限定した例外の適用先が広がらないようにしました。</li>
-      <li>同じ入力でも、判定とコマンドラインの終了コードが前の版と変わる場合があります。読み取る依存が増えたことや、例外が適用されなくなったことで、<code>--fail-on</code> の条件（既定の <code>policy-fail</code> を含みます）に該当すると、終了コードは 2 になります。<code>not-assessed</code> を指定している場合は、<code>yarn.lock</code>、<code>pnpm-lock.yaml</code>、<code>.fsproj</code> などが「調べていない入力」に記録され、終了コード 2 になることがあります。保存したポリシーが 2 件以上あり、既定が未設定の場合は、警告になります。</li>
+      <li>同じ入力でも、判定とコマンドラインの終了コードが前の版と変わる場合があります。読み取る依存が増えたことや、例外が適用されなくなったことで、<code>--fail-on</code> の条件（既定の <code>policy-fail</code> を含みます）に該当すると、終了コードは 2 になります。<code>not-assessed</code> を指定している場合は、<code>yarn.lock</code>、<code>pnpm-lock.yaml</code>、<code>.fsproj</code> などが「読み取れなかった入力(調べていません)」に記録され、終了コード 2 になることがあります。保存したポリシーが 2 件以上あり、既定が未設定の場合は、警告になります。</li>
     </ul>
 
     <h2>v2.1.2.0 の主な変更</h2>
@@ -70,7 +70,7 @@
     <h2>目次</h2>
     <ol>
       <li><a href="getting-started.html">はじめに</a><br><span style="font-size:0.85rem;color:#64748b;">インストール・初回起動・画面構成の概要</span></li>
-      <li><a href="scanning.html">SBOM インポートとフォルダスキャン</a><br><span style="font-size:0.85rem;color:#64748b;">CycloneDX / SPDX の自動判別インポート、フォルダスキャンによる依存検出</span></li>
+      <li><a href="scanning.html">SBOM インポートとフォルダースキャン</a><br><span style="font-size:0.85rem;color:#64748b;">CycloneDX / SPDX の自動判別インポート、フォルダースキャンによる依存検出</span></li>
       <li><a href="vulnerability-analysis.html">脆弱性分析とリスク分析</a><br><span style="font-size:0.85rem;color:#64748b;">CVSS スコア判定・RiskReason・RecommendedAction・Evidence・Confidence</span></li>
       <li><a href="license-analysis.html">ライセンス分析</a><br><span style="font-size:0.85rem;color:#64748b;">ライセンスリスクを自動分類（High Risk / Risk / Known-Normal）・オンライン補完</span></li>
       <li><a href="reports.html">レポートと SBOM</a><br><span style="font-size:0.85rem;color:#64748b;">Executive Summary・Action Required・リスク分析・AI セクション・レビュー統計</span></li>
@@ -103,7 +103,7 @@
       <li>Fixed some cases where dependencies were not read. Dependa now reads nested dependencies in npm lockfileVersion 1 and packages declared under an alias. When a NuGet version variable cannot be resolved, the dependency is reported as not examined.</li>
       <li>Fixed some displays where items that were not examined looked like "no problems" or zero findings.</li>
       <li>Changed how exceptions apply. An exception with a version applies only to that version. It does not apply to a package with the same name in another ecosystem. A vulnerability exception with an empty advisory ID does not apply. Expiry or extension no longer widens a project-only exception.</li>
-      <li>The judgment and the command-line exit code can differ from the previous version for the same input. The exit code is 2 when a <code>--fail-on</code> condition (including the default <code>policy-fail</code>) is met because more dependencies are read or an exception no longer applies. With <code>not-assessed</code>, files such as <code>yarn.lock</code>, <code>pnpm-lock.yaml</code>, and <code>.fsproj</code> are recorded as unexamined input and can cause exit code 2. When two or more policies are saved and no default is set, the result is a warning.</li>
+      <li>The judgment and the command-line exit code can differ from the previous version for the same input. The exit code is 2 when a <code>--fail-on</code> condition (including the default <code>policy-fail</code>) is met because more dependencies are read or an exception no longer applies. With <code>not-assessed</code>, files such as <code>yarn.lock</code>, <code>pnpm-lock.yaml</code>, and <code>.fsproj</code> are recorded under "Entries that could not be read (not examined)" and can cause exit code 2. When two or more policies are saved and no default is set, the result is a warning.</li>
     </ul>
 
     <h2>Main changes in v2.1.2.0</h2>
