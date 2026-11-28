@@ -2,7 +2,7 @@
 
 ## The situation
 
-AI code assistants (Copilot, Cursor, Claude Code) write working code. They don't audit what they import. The `requirements.txt` or `package.json` they produce may include packages with known CVEs, licenses incompatible with your distribution model, or transitive dependencies you've never heard of.
+AI coding tools write working code. They don't audit what they import. The `requirements.txt` or `package.json` they produce may include packages with known CVEs, licenses incompatible with your distribution model, or transitive dependencies you've never heard of.
 
 This isn't a flaw in the tools — it's a gap in the workflow. Code generation and software composition analysis (SCA) are different jobs.
 
@@ -82,7 +82,7 @@ Dependa Delta Scan confirms the fix
 
 ## Free vs Pro
 
-As of v2.0.5.0, Dependa runs on .NET 10 and bundles refreshed vulnerability data (Python 261 / NuGet 81 / Node.js 135, generated 2026-09-01). The core workflow and Free / Pro boundaries are unchanged.
+Dependa runs on .NET 10 and bundles vulnerability data that is refreshed with each app update.
 
 Free handles Python, NuGet and Node.js scanning, local vulnerability matching, license classification, HTML reports, SBOM, and basic AI prompts.
 

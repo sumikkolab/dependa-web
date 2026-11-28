@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://dependa.sumikkolab.com/manual/images/dashboard-en.png?v=2.0" alt="Dependa Home screen" width="720" />
+  <img src="https://dependa.sumikkolab.com/manual/images/dashboard-en.png?v=2.2" alt="Dependa Home screen" width="720" />
 </p>
 
 <h1 align="center">Dependa</h1>
@@ -118,8 +118,8 @@ Review each component: **Approve**, **Action Required**, or **In Review**. Track
 Workflow states: **Not Started → In Review → Completed → Pending Approval → Returned**
 
 <p align="center">
-  <img src="https://dependa.sumikkolab.com/manual/images/scan-results-en.png?v=2.0" alt="Review completed — ready for approval" width="720" />
-  <br><sub>All risk items reviewed — ready to mark as completed</sub>
+  <img src="https://dependa.sumikkolab.com/manual/images/scan-results-en.png?v=2.2" alt="Review screen" width="720" />
+  <br><sub>Review screen — next step, risk classification, review progress, and the component list</sub>
 </p>
 
 ---
@@ -150,10 +150,12 @@ Define organization license rules: **Allowed / Need Approval / Prohibited**. Loa
 
 Track multiple SBOM reviews across projects. Each project records owner, last review date, component count, and risk summary.
 
+<!-- TODO re-shoot: projects-en.png is the Projects screen of 2.1 and earlier. Restore after capturing the Home project list of 2.2.0.0
 <p align="center">
   <img src="https://dependa.sumikkolab.com/manual/images/projects-en.png?v=2.0" alt="Project list on Home" width="720" />
   <br><sub>6 projects tracked — review history and risk counts at a glance</sub>
 </p>
+-->
 
 ---
 
@@ -162,8 +164,8 @@ Track multiple SBOM reviews across projects. Each project records owner, last re
 Home shows the main metrics (Action required, High Risk, Pending approval, and Projects) and the project list. Select All metrics to see the other totals.
 
 <p align="center">
-  <img src="https://dependa.sumikkolab.com/manual/images/home-screen-en.png?v=2.0" alt="Home" width="720" />
-  <br><sub>Home — 11 reviews, 7 action required, 34 high risk across 6 projects</sub>
+  <img src="https://dependa.sumikkolab.com/manual/images/home-screen-en.png?v=2.2" alt="Home" width="720" />
+  <br><sub>Home — the scan button, the four main metrics, and the project list</sub>
 </p>
 
 ---

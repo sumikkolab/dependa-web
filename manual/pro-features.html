@@ -75,8 +75,8 @@
     </div>
 
     <div class="screenshot">
-      <img src="images/settings-ja.png" alt="設定画面">
-      <div class="caption">設定画面 — Pro 機能（オンライン補完・脆弱性照合）の有効化</div>
+      <img src="images/settings-ja.png?v=2.2" alt="設定画面">
+      <div class="caption">設定画面 — 言語と、既知の悪用の確認（KEV）・悪用予測スコア（EPSS）などの Pro の設定（オンライン補完・脆弱性照合は画面の下方）</div>
     </div>
 
     <h2>無制限レビュー <span class="pro-badge">Pro</span></h2>
@@ -108,7 +108,7 @@
     <p>2 つの SBOM ファイルを比較し、追加・削除・変更されたパッケージ、新規・解消された脆弱性、ライセンスの変化を検出します。Delta Scan と組み合わせることで、継続的なレビューを効率化できます。</p>
 
     <h2>オンライン補完 <span class="pro-badge">Pro</span></h2>
-    <p>設定画面で「オンライン補完」を有効にすると、以下のパッケージレジストリからライセンス情報を自動取得します。</p>
+    <p>設定画面で「オンライン補完」を有効にすると、レビュー画面で補完のボタンを押したときに、以下のパッケージレジストリからライセンス情報を取得します。</p>
     <table class="manual-table">
       <tr><th>レジストリ</th><th>対象</th></tr>
       <tr><td>PyPI</td><td>Python パッケージのライセンス情報</td></tr>
@@ -124,10 +124,13 @@
     <h2>複数プロジェクト管理 <span class="pro-badge">Pro</span></h2>
     <p>Pro ライセンスでは、複数のプロジェクトを登録し、プロジェクト間を切り替えてレビュー・レポートを管理できます。Free 版は 1 プロジェクトのみです。</p>
 
+<!-- 要撮影: images/projects-ja.png は 2.1 までのプロジェクト管理画面。2.2.0.0 のホームのプロジェクト一覧を撮影してから戻す
     <div class="screenshot">
       <img src="images/projects-ja.png" alt="ホームのプロジェクト一覧">
       <div class="caption">ホームのプロジェクト一覧 — 複数プロジェクトの切り替え</div>
     </div>
+-->
+
 
     <h2>OSV API オンライン脆弱性照合 <span class="pro-badge">Pro</span></h2>
     <p>設定画面で「オンライン脆弱性照合」を有効にすると、ローカル JSON データベースだけでなく <strong>OSV API</strong> にもリアルタイムで問い合わせます。</p>
@@ -144,8 +147,8 @@
     <p>脆弱性やライセンス問題に対して「例外として承認済み」の記録を管理します。詳しくは <a href="exceptions.html">例外管理</a> をご覧ください。</p>
 
     <div class="screenshot">
-      <img src="images/exception-management-ja.png" alt="ポリシーの「例外」タブ">
-      <div class="caption">「ポリシー」の「例外」タブ — 例外の登録・期限管理・監査証跡</div>
+      <img src="images/exception-management-ja.png?v=2.2" alt="ポリシーの「例外」タブ">
+      <div class="caption">「ポリシー」の「例外」タブ — 例外の登録・承認者と有効期限の管理</div>
     </div>
 
     <h2>AI プロンプト生成（差分スキャン用は <span class="pro-badge">Pro</span>）</h2>
@@ -206,8 +209,8 @@
     </div>
 
     <div class="screenshot">
-      <img src="images/settings-en.png" alt="Settings Screen">
-      <div class="caption">Settings screen — enable Pro features (online enrichment, vulnerability lookup)</div>
+      <img src="images/settings-en.png?v=2.2" alt="Settings Screen">
+      <div class="caption">Settings screen — language and Pro options such as the known-exploited check (KEV) and the exploit prediction score (EPSS); online enrichment and vulnerability lookup are further down</div>
     </div>
 
     <h2>Unlimited Review <span class="pro-badge">Pro</span></h2>
@@ -239,7 +242,7 @@
     <p>Compare two SBOM files to detect added, removed, and changed packages, new and resolved vulnerabilities, and license changes. Combine with Delta Scan for efficient continuous review.</p>
 
     <h2>Online Enrichment <span class="pro-badge">Pro</span></h2>
-    <p>Enable "Online Enrichment" in Settings to automatically retrieve license information from the following package registries:</p>
+    <p>Enable "Online Enrichment" in Settings. When you press the enrichment button on the review screen, license information is retrieved from the following package registries:</p>
     <table class="manual-table">
       <tr><th>Registry</th><th>Target</th></tr>
       <tr><td>PyPI</td><td>Python package license information</td></tr>
@@ -255,10 +258,13 @@
     <h2>Multiple Projects <span class="pro-badge">Pro</span></h2>
     <p>With Pro, you can register and switch between multiple projects for review and reporting. The Free edition supports only one project.</p>
 
+<!-- TODO re-shoot: images/projects-en.png is the Projects screen of 2.1 and earlier. Restore after capturing the Home project list of 2.2.0.0
     <div class="screenshot">
       <img src="images/projects-en.png" alt="Project list on Home">
       <div class="caption">Project list on Home — switch between multiple projects</div>
     </div>
+-->
+
 
     <h2>OSV API Online Vulnerability Lookup <span class="pro-badge">Pro</span></h2>
     <p>Enable "Online Vulnerability Lookup" in Settings to query the <strong>OSV API</strong> in real time alongside the local JSON database.</p>
@@ -275,8 +281,8 @@
     <p>Track approved exceptions for vulnerability and license issues with full audit trail. See <a href="exceptions.html?lang=en">Exception Management</a> for details.</p>
 
     <div class="screenshot">
-      <img src="images/exception-management-en.png" alt="Exceptions tab in Policies">
-      <div class="caption">"Exceptions" tab in Policies — register, track expiration, and audit trail</div>
+      <img src="images/exception-management-en.png?v=2.2" alt="Exceptions tab in Policies">
+      <div class="caption">"Exceptions" tab in Policies — register exceptions and track approvers and expiration</div>
     </div>
 
     <h2>AI Prompt Generation (delta scan prompt is <span class="pro-badge">Pro</span>)</h2>

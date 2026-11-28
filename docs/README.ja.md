@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://dependa.sumikkolab.com/manual/images/home-screen-ja.png?v=2.0" alt="Dependa のホーム画面" width="720" />
+  <img src="https://dependa.sumikkolab.com/manual/images/home-screen-ja.png?v=2.2" alt="Dependa のホーム画面" width="720" />
 </p>
 
 <h1 align="center">Dependa</h1>
@@ -92,8 +92,8 @@ Dependa はスキャナではありません。OSS 利用の判断を記録し�
 すべてのコンポーネントに **リスクレベル**（高リスク / 中リスク / 既知・通常）、リスク理由、推奨対応、根拠、確信度を付与。
 
 <p align="center">
-  <img src="https://dependa.sumikkolab.com/manual/images/scan-results-ja.png?v=2.0" alt="リスク分析" width="720" />
-  <br><sub>不明なライセンスが高リスクとして分類されている例 — ガイドパネルで次の手順を案内</sub>
+  <img src="https://dependa.sumikkolab.com/manual/images/scan-results-ja.png?v=2.2" alt="リスク分析" width="720" />
+  <br><sub>不明なライセンスが高リスクとして分類されている例 — 「次の操作」で次の手順を案内</sub>
 </p>
 
 ---
@@ -142,10 +142,12 @@ Dependa はスキャナではありません。OSS 利用の判断を記録し�
 
 複数の SBOM レビューをプロジェクト単位で管理。担当者、最終レビュー日、コンポーネント数、リスクサマリーを記録。
 
+<!-- 要撮影: projects-ja.png は 2.1 までのプロジェクト管理画面。2.2.0.0 のホームのプロジェクト一覧を撮影してから戻す
 <p align="center">
   <img src="https://dependa.sumikkolab.com/manual/images/projects-ja.png?v=2.0" alt="ホームのプロジェクト一覧" width="720" />
   <br><sub>6 プロジェクトを管理 — レビュー履歴とリスク数を一覧</sub>
 </p>
+-->
 
 ---
 
@@ -154,8 +156,8 @@ Dependa はスキャナではありません。OSS 利用の判断を記録し�
 ホームには、主な集計（要対応・高リスク・承認待ち・プロジェクト）とプロジェクト一覧を表示します。ほかの集計は「すべての集計」で確認します。
 
 <p align="center">
-  <img src="https://dependa.sumikkolab.com/manual/images/home-screen-ja.png?v=2.0" alt="ホーム" width="720" />
-  <br><sub>ホーム — 11 レビュー、要対応 7、高リスク 34（6 プロジェクト）</sub>
+  <img src="https://dependa.sumikkolab.com/manual/images/home-screen-ja.png?v=2.2" alt="ホーム" width="720" />
+  <br><sub>ホーム — スキャンの開始、主な集計、プロジェクト一覧</sub>
 </p>
 
 ---
