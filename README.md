@@ -46,7 +46,7 @@ Many teams still manage OSS usage reviews using Excel, emails, and Word document
 
 > **Product category**: OSS Governance / SBOM Review Management Tool
 
-## v2.2.0.0 ([release date TBD])
+## v2.2.0.0 (2026-11-28)
 
 - The menu is now organized into five items: Home, Scan, Review, Policies, and Settings, and the screens were redesigned. Policies has three tabs: Decision criteria, License allow and deny list, and Exceptions.
 - Fixed some cases where dependencies were not read. Dependa now reads nested dependencies in npm lockfileVersion 1. In lockfileVersion 2 and 3, packages declared under an alias are checked by their real names. When a NuGet version variable cannot be resolved, the dependency is reported as not examined.
