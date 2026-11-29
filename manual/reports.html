@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>レポート・SBOM | Dependa マニュアル — Sumikko Lab</title>
-<meta name="description" content="Dependa のレポート出力とSBOM生成機能。PDF/CSV/JSONレポート、CycloneDX/SPDX形式のSBOMエクスポートを解説します。">
+<meta name="description" content="Dependa の HTML レポートと、フォルダースキャンで出力する CycloneDX 1.5 JSON の SBOM を解説します。">
 <link rel="alternate" hreflang="ja" href="https://dependa.sumikkolab.com/manual/reports.html">
 <link rel="alternate" hreflang="en" href="https://dependa.sumikkolab.com/manual/reports.html?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://dependa.sumikkolab.com/manual/reports.html">
 <link rel="canonical" href="https://dependa.sumikkolab.com/manual/reports.html">
 <meta property="og:title" content="レポート・SBOM | Dependa マニュアル — Sumikko Lab">
-<meta property="og:description" content="Dependa のレポート出力とSBOM生成機能。PDF/CSV/JSONレポート、CycloneDX/SPDX形式のSBOMエクスポートを解説します。">
+<meta property="og:description" content="Dependa の HTML レポートと、フォルダースキャンで出力する CycloneDX 1.5 JSON の SBOM を解説します。">
 <meta property="og:url" content="https://dependa.sumikkolab.com/manual/reports.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
@@ -24,9 +24,9 @@
   var en = new URLSearchParams(location.search).get('lang') === 'en';
   if (!en) return;
   document.title = 'Reports & SBOM | Dependa Manual — Sumikko Lab';
-  document.querySelector('meta[name="description"]').content = 'Report output and SBOM generation in Dependa, including HTML reports.';
+  document.querySelector('meta[name="description"]').content = 'Learn about Dependa HTML reports and the CycloneDX 1.5 JSON SBOM from a folder scan.';
   document.querySelector('meta[property="og:title"]').content = 'Reports & SBOM | Dependa Manual — Sumikko Lab';
-  document.querySelector('meta[property="og:description"]').content = 'Report output and SBOM generation in Dependa, including HTML reports.';
+  document.querySelector('meta[property="og:description"]').content = 'Learn about Dependa HTML reports and the CycloneDX 1.5 JSON SBOM from a folder scan.';
   document.querySelector('meta[property="og:url"]').content = 'https://dependa.sumikkolab.com/manual/reports.html?lang=en';
   document.querySelector('meta[property="og:locale"]').content = 'en_US';
 })();
@@ -56,12 +56,12 @@
       <tr><td>ヘッダ</td><td>プロジェクト名、スキャン日時、Dependa バージョン（v2.0）が表示されます。</td></tr>
       <tr><td>Executive Summary</td><td>レビュー統計（レビュー済み件数、リスク別件数）、依存ライブラリ数、脆弱性サマリ、ライセンス分類サマリをカード形式で表示します。</td></tr>
       <tr><td>Action Required</td><td>対処が必要なアイテムの一覧です。SBOM レビューのレポートでは、レビューで「要対応」にした部品と、リスク分析でリスクが「高」の部品を、推奨対応とともに表示します。</td></tr>
-      <tr><td>リスク分析</td><td>各パッケージのリスク詳細です。RiskReason（リスクの理由）、RecommendedAction（推奨アクション）、Evidence（根拠）、Confidence（確信度）が含まれます。</td></tr>
+      <tr><td>リスク分析</td><td>SBOM レビューレポートでは、リスクの理由がある部品について、リスク、理由、推奨アクション、確信度を表示します。</td></tr>
       <tr><td>ポリシー判定</td><td>適用ポリシー名、アクション別件数（許可 / 要承認 / 禁止）が表示されます。</td></tr>
       <tr><td>依存ライブラリ表</td><td>検出されたすべてのパッケージの名前、バージョン、エコシステム、ライセンス、リスクレベルの一覧です。</td></tr>
       <tr><td>脆弱性表</td><td>検出された脆弱性の ID、影響パッケージ、CVSS スコア、重大度、説明の一覧です。</td></tr>
       <tr><td>ライセンス表</td><td>各パッケージのライセンス SPDX ID と分類の一覧です。フォルダースキャンのレポートでは、分類は「承認」「注意」「禁止」「不明」です。</td></tr>
-      <tr><td>AI セクション</td><td>AI Governance 分析の結果サマリ（AI BOM、Excessive Agency、Data Sovereignty）が含まれます。</td></tr>
+      <tr><td>AI セクション</td><td>AI Governance 分析の結果サマリ（AI BOM、Excessive Agency、Data Sovereignty）は、検出結果がある場合、フォルダースキャンのレポートに含まれます。SBOM レビューレポートでは Pro で、AI コンポーネントの一覧、指摘の件数、確認項目を出力します（フォルダースキャンから開いたレビューに AI コンポーネントがある場合）。</td></tr>
       <tr><td>免責事項（Disclaimer）</td><td>レポートの利用に関する免責事項が記載されます。</td></tr>
     </table>
 
@@ -85,18 +85,19 @@
       <li><strong>公式ページへのリンク</strong> — CycloneDX 1.7 SBOM の <code>expressionDetails</code> に URL がある場合、内訳ライセンスを公式ページへの控えめなリンクとして表示します。</li>
       <li><strong>「宣言 / 確認済」ラベル</strong> — CycloneDX 1.6+ の <code>acknowledgement</code> を読み取り、ライセンス情報の出所（SBOM 提供者の宣言か、解析ツールによる確認か）を区別表示します。</li>
     </ul>
-    <p>Pro レポート（フォルダースキャン後の HTML）でも、ライセンス分類の disclaimer・要確認バッジ・理由表示が反映されています。さらに「より詳細な内訳・出所・公式リンクは、SBOM ファイル（提供されている場合）を SBOM レビュー機能で読み込むことで確認できます」というガイドが末尾に表示されます。</p>
+    <p>フォルダースキャン後の HTML レポートでも、ライセンス分類の disclaimer・要確認バッジ・理由表示が反映されています。さらに「より詳細な内訳・出所・公式リンクは、SBOM ファイル（提供されている場合）を SBOM レビュー機能で読み込むことで確認できます」というガイドが末尾に表示されます。</p>
 
     <h2>スキャン結果レポートの保存</h2>
     <p>フォルダースキャン後のスキャン画面では、「レポートを開く」でレポートを直接開き、「保存先を開く」で出力先のフォルダーを開きます。レビュー画面の「スキャン結果レポート」ボタンをクリックすると、保存先を指定するダイアログが表示されます。デフォルトのファイル名は <code>{年月日}-{プロジェクト名}-{jp または en}.html</code> 形式で、複数プロジェクトを保存しても区別が容易です（例: <code>20260501-myproject-jp.html</code>）。</p>
 
-    <h2>Free 版と Pro 版のレポートの違い</h2>
+    <h2>Free 版と Pro 版のレポートの違い（SBOM レビューレポート）</h2>
     <table class="manual-table">
       <tr><th>項目</th><th>Free</th><th>Pro</th></tr>
-      <tr><td>ウォーターマーク</td><td>「Dependa Free」の透かしあり</td><td>なし</td></tr>
-      <tr><td>Executive Summary</td><td>基本情報のみ</td><td>レビュー統計付き</td></tr>
+      <tr><td>透かし</td><td>「Dependa Free」の透かしあり</td><td>なし</td></tr>
+      <tr><td>サマリー（記録があれば統計付き）</td><td>&#10003;</td><td>&#10003;</td></tr>
       <tr><td>Action Required</td><td>&#10003;</td><td>&#10003;</td></tr>
-      <tr><td>リスク分析詳細</td><td>簡易版</td><td>完全版（Evidence / Confidence 含む）</td></tr>
+      <tr><td>リスク分析（理由・推奨・確信度）</td><td>&#10003;</td><td>&#10003;</td></tr>
+      <tr><td>AI セクション（フォルダースキャンから開いたレビューに AI コンポーネントがある場合）</td><td>&#8212;</td><td>&#10003;</td></tr>
     </table>
 
     <h2>レポートの閲覧方法</h2>
@@ -108,7 +109,7 @@
 
     <h2>SBOM 出力（CycloneDX 1.5 JSON）</h2>
     <p>SBOM（Software Bill of Materials）とは、ソフトウェアに含まれるすべての部品（依存ライブラリ）のリストのことです。「ソフトウェアの部品表」とも呼ばれます。</p>
-    <p>Dependa は CycloneDX 1.5 形式の JSON ファイルとして SBOM を出力します。</p>
+    <p>フォルダースキャンは、CycloneDX 1.5 JSON の SBOM を出力します。SPDX は読み込みに対応しています。</p>
     <ul>
       <li>CycloneDX は国際的に広く採用されている SBOM 標準フォーマットです。</li>
       <li>セキュリティ監査やコンプライアンス対応で求められる場面で活用できます。</li>
@@ -116,11 +117,11 @@
     </ul>
 
     <h2>出力先</h2>
-    <p>レポートと SBOM は出力先フォルダーに固定名のファイルとして出力されます。画面からの実行では <code>%LocalAppData%\Dependa\reports</code>、CLI では <code>--output</code> で指定したフォルダー（省略時はカレントフォルダーの <code>reports</code>）です。スキャン対象フォルダーの下には書き込みません。</p>
+    <p>レポートと SBOM は出力先フォルダーに固定名のファイルとして出力されます。画面からスキャンした場合、スキャンのレポートは <code>%LocalAppData%\Dependa\reports</code> に保存します。CLI の場合は、<code>--output</code> で指定したフォルダー（省略時はカレントフォルダーの <code>reports</code>）に保存します。スキャン対象フォルダーの下には書き込みません。</p>
     <pre><code>{出力先フォルダー}/
-  reports/
-    index.html                        ← HTML レポート
-    sbom.cdx.json                     ← CycloneDX SBOM</code></pre>
+  index.html                        ← HTML レポート
+  sbom.cdx.json                     ← CycloneDX SBOM
+  oss-inventory.csv</code></pre>
 
     <div class="info-box">
       <p>出力ファイルの名前は固定です（<code>index.html</code>、<code>sbom.cdx.json</code> など）。過去のレポートを残したい場合は、出力先を分けるか、ファイルを別の場所へ移してください。</p>
@@ -149,12 +150,12 @@
       <tr><td>Header</td><td>Displays the project name, scan date/time, and Dependa version (v2.0).</td></tr>
       <tr><td>Executive Summary</td><td>Review statistics (reviewed count, risk breakdown), dependency count, vulnerability summary, and license classification summary in card format.</td></tr>
       <tr><td>Action Required</td><td>List of items requiring attention. The SBOM review report shows components marked "Action required" in the review and components rated "High" in the risk analysis, with their recommended actions.</td></tr>
-      <tr><td>Risk Analysis</td><td>Detailed risk information per package: RiskReason, RecommendedAction, Evidence, and Confidence.</td></tr>
+      <tr><td>Risk Analysis</td><td>For components with a risk reason, the SBOM review report shows the risk, reason, recommended action and confidence.</td></tr>
       <tr><td>Policy Result</td><td>Applied policy name and action count breakdown (Allowed / NeedApproval / Prohibited).</td></tr>
       <tr><td>Dependencies Table</td><td>Lists all detected packages with name, version, ecosystem, license, and risk level.</td></tr>
       <tr><td>Vulnerabilities Table</td><td>Lists detected vulnerabilities with ID, affected package, CVSS score, severity, and description.</td></tr>
       <tr><td>Licenses Table</td><td>Lists each package's SPDX license ID and classification. In the folder scan report, the classifications are Approved, Caution, Prohibited, and Unknown.</td></tr>
-      <tr><td>AI Section</td><td>AI Governance analysis summary (AI BOM, Excessive Agency, Data Sovereignty).</td></tr>
+      <tr><td>AI Section</td><td>The AI Governance analysis summary (AI BOM, Excessive Agency, Data Sovereignty) is included in folder scan reports when there are detections. In SBOM review reports, Pro adds an AI section that shows the AI component list, the number of findings, and check items, when the review was opened from a folder scan and AI components were found.</td></tr>
       <tr><td>Disclaimer</td><td>Legal disclaimer regarding report usage.</td></tr>
     </table>
 
@@ -178,18 +179,19 @@
       <li><strong>Links to official pages</strong> — When a CycloneDX 1.7 SBOM provides URLs in <code>expressionDetails</code>, breakdown licenses are rendered as discreet links to their official pages.</li>
       <li><strong>"Declared / Concluded" labels</strong> — CycloneDX 1.6+ <code>acknowledgement</code> values are surfaced to distinguish declared (by the SBOM author) from concluded (by an analysis tool).</li>
     </ul>
-    <p>The Pro report (generated after a folder scan) also reflects the classification disclaimer, "Review required" badge, and reason label. A guide note at the end states: "If a CycloneDX 1.7+ SBOM file is available, the SBOM review feature provides additional detail such as license breakdown, source attribution, and official links."</p>
+    <p>The folder scan HTML report also reflects the classification disclaimer, "Review required" badge, and reason label. A guide note at the end states: "If a CycloneDX 1.7+ SBOM file is available, the SBOM review feature provides additional detail such as license breakdown, source attribution, and official links."</p>
 
     <h2>Saving Scan Result Reports</h2>
     <p>After a folder scan, "Open report" on the Scan screen opens the report directly, and "Open folder" opens the output folder. Selecting the "Scan Result Report" button on the Review screen opens a Save dialog. The default file name follows the pattern <code>{yyyyMMdd}-{project-name}-{jp or en}.html</code>, making it easy to keep results from multiple projects organized (for example, <code>20260501-myproject-en.html</code>).</p>
 
-    <h2>Free vs Pro Report Differences</h2>
+    <h2>Free vs Pro Report Differences (SBOM review report)</h2>
     <table class="manual-table">
       <tr><th>Item</th><th>Free</th><th>Pro</th></tr>
       <tr><td>Watermark</td><td>"Dependa Free" watermark present</td><td>None</td></tr>
-      <tr><td>Executive Summary</td><td>Basic information only</td><td>Includes review statistics</td></tr>
+      <tr><td>Summary (statistics when review data exists)</td><td>&#10003;</td><td>&#10003;</td></tr>
       <tr><td>Action Required</td><td>&#10003;</td><td>&#10003;</td></tr>
-      <tr><td>Risk Analysis Detail</td><td>Simplified</td><td>Full (includes Evidence / Confidence)</td></tr>
+      <tr><td>Risk analysis (reason, action, confidence)</td><td>&#10003;</td><td>&#10003;</td></tr>
+      <tr><td>AI section (reviews opened from a folder scan with AI components)</td><td>&#8212;</td><td>&#10003;</td></tr>
     </table>
 
     <h2>Viewing Reports</h2>
@@ -201,7 +203,7 @@
 
     <h2>SBOM Output (CycloneDX 1.5 JSON)</h2>
     <p>An SBOM (Software Bill of Materials) is a complete list of all components (dependency libraries) included in your software. It is sometimes called a "software parts list."</p>
-    <p>Dependa outputs SBOMs as CycloneDX 1.5 format JSON files.</p>
+    <p>A folder scan outputs a CycloneDX 1.5 JSON SBOM. SPDX files can be imported.</p>
     <ul>
       <li>CycloneDX is an internationally adopted SBOM standard format.</li>
       <li>Useful for security audits and compliance requirements.</li>
@@ -209,11 +211,11 @@
     </ul>
 
     <h2>Output Location</h2>
-    <p>Reports and SBOM files are written to the output folder with fixed file names. From the GUI this is <code>%LocalAppData%\Dependa\reports</code>; from the CLI it is the folder given with <code>--output</code> (default: <code>reports</code> in the current folder). Nothing is written under the scanned folder.</p>
+    <p>Reports and SBOM files are written to the output folder with fixed file names. When you scan from the GUI, the scan reports are saved to <code>%LocalAppData%\Dependa\reports</code>. With the CLI, they are saved to the folder given with <code>--output</code> (default: <code>reports</code> in the current folder). Nothing is written under the scanned folder.</p>
     <pre><code>{Output Folder}/
-  reports/
-    index.html                        ← HTML Report
-    sbom.cdx.json                     ← CycloneDX SBOM</code></pre>
+  index.html                        ← HTML Report
+  sbom.cdx.json                     ← CycloneDX SBOM
+  oss-inventory.csv</code></pre>
 
     <div class="info-box">
       <p>Output file names are fixed (<code>index.html</code>, <code>sbom.cdx.json</code>, and so on). To keep earlier reports, use a different output folder or move the files elsewhere.</p>

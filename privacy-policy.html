@@ -67,7 +67,7 @@
     </div>
 
     <h1>プライバシーポリシー</h1>
-    <p class="subtitle">Dependa — Sumikko Lab｜最終更新日: 2026-11-03</p>
+    <p class="subtitle">Dependa — Sumikko Lab｜最終更新日: 2026-11-29</p>
 
     <h2>1. はじめに</h2>
     <p>本プライバシーポリシーは、デスクトップアプリケーション「Dependa」（以下「本アプリ」）における情報の取り扱いについて説明します。</p>
@@ -83,20 +83,20 @@
     </ul>
 
     <h2>3. ローカルに保存される情報</h2>
-    <p>本アプリは以下の情報をお使いの端末にローカル保存します。外部サーバーへの送信は行いません（4 章のオンライン機能をユーザーが有効にした場合の、同章に記載した内容の送信を除きます）。</p>
+    <p>本アプリは以下の情報をお使いの端末にローカル保存します。外部サーバーへの送信は行いません（4 章のオンライン機能をユーザーが有効にした場合や、レビュー画面の補完ボタンを押した場合の、同章に記載した内容の送信を除きます）。</p>
     <ul>
       <li><strong>アプリ設定</strong>: 言語設定、オンライン機能の有効/無効、利用規約の同意状態</li>
       <li><strong>ライセンス状態</strong>: Free / Pro の状態</li>      <li><strong>プロジェクト・レビュー・ポリシー・例外の記録</strong>: プロジェクト情報、レビュー状態、組織ポリシー、例外、前回スキャンのスナップショット</li>
-      <li><strong>スキャン結果</strong>: SBOM ファイル、HTML レポート（いずれもユーザーが指定した出力先に保存）</li>
+      <li><strong>スキャン結果</strong>: SBOM ファイル、HTML レポート。画面からスキャンした場合、スキャンのレポートは <code>%LocalAppData%\Dependa\reports</code> に保存します。CLI の場合は、<code>--output</code> で指定したフォルダー（省略時はカレントフォルダーの <code>reports</code>）に保存します。</li>
     </ul>
     <p>保存先: <code>%LocalAppData%\Dependa\</code> 以下（<code>settings.json</code>、<code>dependa.db</code>、<code>snapshots\</code>、<code>sbom-reviews\</code>、<code>policies\</code>、<code>dependa-exceptions.json</code> など）</p>
 
     <h2>4. オンライン機能利用時の通信</h2>
-    <p>本アプリにはオプションのオンライン機能があります。いずれも<strong>ユーザーが明示的に有効化した場合のみ</strong>動作します。</p>
+    <p>この説明はバージョン 2.2.0.0 のものです。本アプリにはオプションのオンライン機能があります。オンライン機能は、設定または CLI の指定で有効にすると動作します。ただし、Pro のレビュー画面で補完ボタンを押すと、設定にかかわらず、PyPI と NuGet にはパッケージ名とバージョン番号、npm にはパッケージ名を送信します。バージョン番号の記載がない部品は送信しません。NuGet のバージョンの指定に <code>*</code> を含む部品は、<code>api.nuget.org</code> にパッケージ名を送信してバージョンの一覧を取得し、バージョンを特定できた場合は、その番号で照会します。</p>
 
     <h3>4.1 OSV API（脆弱性照合）</h3>
     <ul>
-      <li>通信先: <code>https://api.osv.dev/</code>（Google が運営する OSV データベース）</li>
+      <li>通信先: <code>https://api.osv.dev/</code>（Google が運営する OSV データベース）。バージョンの指定に <code>*</code> を含む NuGet の部品は、該当するバージョンを特定するために <code>api.nuget.org</code> に照会します。</li>
       <li>送信内容: パッケージ名、バージョン番号、エコシステム名（例: PyPI, npm）</li>
       <li>目的: 最新の既知脆弱性情報の照合</li>
       <li>個人情報の送信: なし</li>
@@ -110,7 +110,7 @@
       <li>個人情報の送信: なし</li>
     </ul>
 
-    <h3>4.3 npm レジストリ・NuGet API（ライセンス情報補完）</h3><ul><li>通信先: <code>https://registry.npmjs.org/</code>、<code>https://api.nuget.org/</code></li><li>送信内容: パッケージ名（NuGet ではバージョン番号を含む場合があります）</li><li>目的: ライセンス情報の補完取得</li><li>個人情報の送信: なし</li></ul>
+    <h3>4.3 npm レジストリ・NuGet API（ライセンス情報補完）</h3><ul><li>通信先: <code>https://registry.npmjs.org/</code>、<code>https://api.nuget.org/</code></li><li>送信内容: NuGet にはパッケージ名とバージョン番号、npm にはパッケージ名。バージョン番号の記載がない部品は送信しません。NuGet のバージョンの指定に <code>*</code> を含む部品は、<code>api.nuget.org</code> にパッケージ名を送信してバージョンの一覧を取得し、バージョンを特定できた場合は、その番号で照会します。</li><li>目的: ライセンス情報の補完取得</li><li>個人情報の送信: なし</li></ul>
     <h3>4.4 CISA KEV カタログ（既知の悪用の確認）</h3>
     <ul>
       <li>通信先: <code>https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json</code>（米国 CISA の公開カタログ）</li>
@@ -140,13 +140,13 @@
     </ul>
 
     <h3>4.6 通信の無効化</h3>
-    <p>上記のオンライン機能はいずれも設定画面から無効化できます。無効時は、これらの機能による通信を行いません。Store 版では、Pro の所有の確認を Microsoft Store を通じて行います（5 章）。この確認は、オンライン機能の設定にかかわらず行います。</p>
+    <p>上記のオンライン機能はいずれも設定画面から無効化できます。無効時は、これらの機能による通信を行いません。ただし、Pro のレビュー画面で補完ボタンを押すと、設定にかかわらず、PyPI と NuGet にはパッケージ名とバージョン番号、npm にはパッケージ名を送信します。バージョン番号の記載がない部品は送信しません。NuGet のバージョンの指定に <code>*</code> を含む部品は、<code>api.nuget.org</code> にパッケージ名を送信してバージョンの一覧を取得し、バージョンを特定できた場合は、その番号で照会します。Store 版では、Pro の所有の確認を Microsoft Store を通じて行います（5 章）。この確認は、オンライン機能の設定にかかわらず行います。</p>
 
     <h2>5. 課金に関する情報</h2>
     <p>Pro 機能の購入は Microsoft Store の仕組みを通じて行われます。決済情報は Microsoft が管理し、本アプリの開発者が直接取得することはありません。</p>
 
     <h2>6. 第三者への提供</h2>
-    <p>本アプリが取得または生成した情報を第三者に提供することはありません。ただし、ユーザーが 4 章のオンライン機能を有効にした場合は、同章に記載した内容が各通信先へ送信されます。</p>
+    <p>本アプリが取得または生成した情報を第三者に提供することはありません。ただし、ユーザーが 4 章のオンライン機能を有効にした場合や、レビュー画面の補完ボタンを押した場合は、同章に記載した内容が各通信先へ送信されます。</p>
 
     <h2>7. サポート時のデータ取り扱い</h2>
     <p>不具合調査のために提供されたデータは、調査目的以外に使用せず、調査完了後速やかに破棄するよう努めます。</p>
@@ -170,7 +170,7 @@
     </div>
 
     <h1>Privacy Policy</h1>
-    <p class="subtitle">Dependa — Sumikko Lab | Last updated: November 3, 2026</p>
+    <p class="subtitle">Dependa — Sumikko Lab | Last updated: November 29, 2026</p>
 
     <h2>1. Introduction</h2>
     <p>This Privacy Policy explains how information is handled in the desktop application "Dependa" (hereinafter "the App").</p>
@@ -186,20 +186,20 @@
     </ul>
 
     <h2>3. Information Stored Locally</h2>
-    <p>The App stores the following information locally on your device. No data is sent to external servers, except the data described in Section 4 when the user enables an online feature.</p>
+    <p>The App stores the following information locally on your device. No data is sent to external servers, except the data described in Section 4 when the user enables an online feature or selects the enrichment button on the review screen.</p>
     <ul>
       <li><strong>App settings</strong>: Language preference, online feature toggle, terms acceptance status</li>
       <li><strong>License state</strong>: Free / Pro status</li>      <li><strong>Project, review, policy and exception records</strong>: project information, review status, organization policies, exceptions, and snapshots of the previous scan</li>
-      <li><strong>Scan results</strong>: SBOM files and HTML reports (saved to user-specified output locations)</li>
+      <li><strong>Scan results</strong>: SBOM files and HTML reports. When you scan from the GUI, the scan reports are saved to <code>%LocalAppData%\Dependa\reports</code>. With the CLI, they are saved to the folder given with <code>--output</code> (default: <code>reports</code> in the current folder).</li>
     </ul>
     <p>Storage location: under <code>%LocalAppData%\Dependa\</code> (<code>settings.json</code>, <code>dependa.db</code>, <code>snapshots\</code>, <code>sbom-reviews\</code>, <code>policies\</code>, <code>dependa-exceptions.json</code>, and so on)</p>
 
     <h2>4. Network Communication for Online Features</h2>
-    <p>The App includes optional online features. All online features operate <strong>only when explicitly enabled by the user</strong>.</p>
+    <p>This description applies to version 2.2.0.0. The App includes optional online features. Online features work when you enable them in Settings or specify them in the CLI. However, when you select the enrichment button on the Pro review screen, the package name and version number are sent to PyPI and NuGet, and the package name to npm, regardless of the settings. Components with no version number are not sent. For NuGet components whose version contains <code>*</code>, the package name is sent to <code>api.nuget.org</code> to get the version list; if a version can be resolved, it is then queried.</p>
 
     <h3>4.1 OSV API (Vulnerability Lookup)</h3>
     <ul>
-      <li>Endpoint: <code>https://api.osv.dev/</code> (OSV database operated by Google)</li>
+      <li>Endpoint: <code>https://api.osv.dev/</code> (OSV database operated by Google). For NuGet components whose version contains <code>*</code>, <code>api.nuget.org</code> is queried to identify the matching version.</li>
       <li>Data sent: Package name, version number, ecosystem name (e.g., PyPI, npm)</li>
       <li>Purpose: Matching against the latest known vulnerability data</li>
       <li>Personal information sent: None</li>
@@ -213,7 +213,7 @@
       <li>Personal information sent: None</li>
     </ul>
 
-    <h3>4.3 npm Registry and NuGet API (License Metadata)</h3><ul><li>Endpoints: <code>https://registry.npmjs.org/</code>, <code>https://api.nuget.org/</code></li><li>Data sent: Package name (for NuGet, the version number may be included)</li><li>Purpose: Supplemental license information retrieval</li><li>Personal information sent: None</li></ul>
+    <h3>4.3 npm Registry and NuGet API (License Metadata)</h3><ul><li>Endpoints: <code>https://registry.npmjs.org/</code>, <code>https://api.nuget.org/</code></li><li>Data sent: Package name and version number to NuGet, and package name to npm. Components with no version number are not sent. For NuGet components whose version contains <code>*</code>, the package name is sent to <code>api.nuget.org</code> to get the version list; if a version can be resolved, it is then queried.</li><li>Purpose: Supplemental license information retrieval</li><li>Personal information sent: None</li></ul>
     <h3>4.4 CISA KEV Catalog (Known-Exploited Check)</h3>
     <ul>
       <li>Endpoint: <code>https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json</code> (public catalog of the US CISA)</li>
@@ -243,13 +243,13 @@
     </ul>
 
     <h3>4.6 Disabling Online Features</h3>
-    <p>All online features listed above can be disabled from the Settings screen. When disabled, these features make no network connections. The Store version checks Pro ownership through the Microsoft Store (see Section 5). This check runs whether or not the online features are on.</p>
+    <p>All online features listed above can be disabled from the Settings screen. When disabled, these features make no network connections. However, when you select the enrichment button on the Pro review screen, the package name and version number are sent to PyPI and NuGet, and the package name to npm, regardless of the settings. Components with no version number are not sent. For NuGet components whose version contains <code>*</code>, the package name is sent to <code>api.nuget.org</code> to get the version list; if a version can be resolved, it is then queried. The Store version checks Pro ownership through the Microsoft Store (see Section 5). This check runs whether or not the online features are on.</p>
 
     <h2>5. Billing Information</h2>
     <p>Pro feature purchases are processed through the Microsoft Store platform. Payment information is managed by Microsoft, and the App developer does not directly access any billing data.</p>
 
     <h2>6. Third-Party Sharing</h2>
-    <p>The App does not share any collected or generated information with third parties, except that the data described in Section 4 is sent to the listed endpoints when the user enables an online feature.</p>
+    <p>The App does not share any collected or generated information with third parties, except that the data described in Section 4 is sent to the listed endpoints when the user enables an online feature or selects the enrichment button on the review screen.</p>
 
     <h2>7. Data Handling During Support</h2>
     <p>Data provided for investigation purposes will not be used for any other purpose and will be promptly deleted after the investigation is complete.</p>

@@ -52,9 +52,9 @@
     <h2>Pro でできること</h2>
     <table class="manual-table">
       <tr><th>機能</th><th>説明</th></tr>
-      <tr><td>レビュー</td><td>Free 版でも無制限にレビューできます。Pro では承認ワークフロー・完全版レポートと組み合わせて業務を完結できます。</td></tr>
-      <tr><td>承認ワークフロー</td><td>レビュー結果に対する承認・差し戻しワークフロー（PendingApproval / Returned）が利用できます。</td></tr>
-      <tr><td>完全レポート</td><td>透かし（ウォーターマーク）なしの完全な HTML レポートを出力します。Free 版はウォーターマーク付きです。</td></tr>
+      <tr><td>レビュー</td><td>Free 版でもレビュー件数は無制限です。Pro では、承認状態の記録、透かしのない SBOM レビューレポート、複数プロジェクトの管理も利用できます。</td></tr>
+      <tr><td>承認ワークフロー</td><td>承認依頼、差し戻し、レビューの再開を記録できます。</td></tr>
+      <tr><td>透かしのない SBOM レビューレポート</td><td>SBOM レビューレポートを透かしなしで出力します。Free 版の SBOM レビューレポートには透かしが表示されます。</td></tr>
       <tr><td>SBOM 差分（Diff）</td><td>2 つの SBOM を比較し、依存関係・脆弱性・ライセンスの変化を検出します。</td></tr>
       <tr><td>オンライン補完</td><td>PyPI / npm / NuGet のライセンス情報をオンラインで取得し、「不明」を大幅に削減します。</td></tr>
       <tr><td>複数プロジェクト管理</td><td>複数のプロジェクトを切り替えて管理できます。</td></tr>
@@ -66,7 +66,7 @@
 
     <div class="screenshot">
       <img src="images/advanced-report-ja.png" alt="Pro レポート">
-      <div class="caption">Pro 版レポート — ウォーターマークなし・完全な分析セクション</div>
+      <div class="caption">Pro 版レポート — 透かしなし</div>
     </div>
 
     <div class="screenshot">
@@ -79,11 +79,11 @@
       <div class="caption">設定画面 — 言語と、既知の悪用の確認（KEV）・悪用予測スコア（EPSS）などの Pro の設定（オンライン補完・脆弱性照合は画面の下方）</div>
     </div>
 
-    <h2>無制限レビュー <span class="pro-badge">Pro</span></h2>
-    <p>レビュー自体は Free 版でも無制限に行えます。Pro では承認ワークフロー・完全版レポート・複数プロジェクト管理と組み合わせて、レビュー業務全体を完結させることができます。</p>
+    <h2>レビュー件数</h2>
+    <p>Free 版でもレビュー件数は無制限です。Pro では、承認状態の記録、透かしのない SBOM レビューレポート、複数プロジェクトの管理も利用できます。</p>
 
     <h2>承認ワークフロー <span class="pro-badge">Pro</span></h2>
-    <p>Pro ライセンスで利用できる承認ワークフローにより、レビュー結果を正式に承認する運用が可能になります。</p>
+    <p>承認依頼、差し戻し、レビューの再開を記録できます。</p>
     <table class="manual-table">
       <tr><th>ステータス</th><th>説明</th></tr>
       <tr><td>NotStarted</td><td>レビュー未開始</td></tr>
@@ -92,23 +92,16 @@
       <tr><td>PendingApproval</td><td>承認者による承認待ち（Pro）</td></tr>
       <tr><td>Returned</td><td>承認者から差し戻し（Pro）</td></tr>
     </table>
-    <p>レビュー完了後、「承認申請」をクリックすると PendingApproval 状態に遷移します。承認者は内容を確認し、承認または差し戻しを行います。</p>
+    <p>レビューの完了後、「承認依頼」で状態が PendingApproval になります。そこから差し戻しを記録し、レビューを再開できます。</p>
 
-    <h2>完全レポート <span class="pro-badge">Pro</span></h2>
-    <p>Free 版の HTML レポートにはウォーターマーク（透かし）が表示されます。Pro 版ではウォーターマークが除去され、以下の詳細セクションも含まれます。</p>
-    <ul>
-      <li>Executive Summary（レビュー統計付き）</li>
-      <li>Action Required セクション</li>
-      <li>リスク分析セクション（RiskReason / RecommendedAction / Evidence）</li>
-      <li>AI セクション</li>
-      <li>免責事項（Disclaimer）</li>
-    </ul>
+    <h2>透かしのない SBOM レビューレポート <span class="pro-badge">Pro</span></h2>
+    <p>Free の SBOM レビューレポート（HTML・PDF）には、透かしと案内が表示されます。Pro 版では透かしと案内は表示されず、フォルダースキャンから開いたレビューに AI コンポーネントがある場合は AI セクションが追加されます。フォルダースキャンの HTML レポートに透かしはありません。フォルダースキャンのレポートの詳細分析、ライセンス分析、脆弱性分析、差分スキャンなどのセクションは Pro で出力します。</p>
 
     <h2>SBOM 差分（Diff） <span class="pro-badge">Pro</span></h2>
     <p>2 つの SBOM ファイルを比較し、追加・削除・変更されたパッケージ、新規・解消された脆弱性、ライセンスの変化を検出します。Delta Scan と組み合わせることで、継続的なレビューを効率化できます。</p>
 
     <h2>オンライン補完 <span class="pro-badge">Pro</span></h2>
-    <p>設定画面で「オンライン補完」を有効にすると、レビュー画面で補完のボタンを押したときに、以下のパッケージレジストリからライセンス情報を取得します。</p>
+    <p>オンライン機能は、設定または CLI の指定で有効にすると動作します。ただし、Pro のレビュー画面で補完ボタンを押すと、設定にかかわらず、PyPI と NuGet にはパッケージ名とバージョン番号、npm にはパッケージ名を送信します。バージョン番号の記載がない部品は送信しません。NuGet のバージョンの指定に <code>*</code> を含む部品は、<code>api.nuget.org</code> にパッケージ名を送信してバージョンの一覧を取得し、バージョンを特定できた場合は、その番号で照会します。</p>
     <table class="manual-table">
       <tr><th>レジストリ</th><th>対象</th></tr>
       <tr><td>PyPI</td><td>Python パッケージのライセンス情報</td></tr>
@@ -186,9 +179,9 @@
     <h2>What Pro Offers</h2>
     <table class="manual-table">
       <tr><th>Feature</th><th>Description</th></tr>
-      <tr><td>Unlimited Review</td><td>Free is limited to 5 review items; Pro allows unlimited reviews.</td></tr>
-      <tr><td>Approval Workflow</td><td>Formal approval/return workflow for review results (PendingApproval / Returned).</td></tr>
-      <tr><td>Full Reports</td><td>Generate watermark-free HTML reports. Free edition includes a watermark.</td></tr>
+      <tr><td>Review</td><td>Reviews are unlimited in Free too. Pro adds approval status tracking, SBOM review reports without a watermark, and multiple projects.</td></tr>
+      <tr><td>Approval Workflow</td><td>Record approval requests, returns and resumed reviews.</td></tr>
+      <tr><td>SBOM review reports without a watermark</td><td>Generate SBOM review reports without a watermark. Free SBOM review reports show a watermark.</td></tr>
       <tr><td>SBOM Diff</td><td>Compare two SBOMs to detect changes in dependencies, vulnerabilities, and licenses.</td></tr>
       <tr><td>Online Enrichment</td><td>Retrieve license info from PyPI / npm / NuGet online, significantly reducing Unknown results.</td></tr>
       <tr><td>Multiple Projects</td><td>Manage and switch between multiple projects.</td></tr>
@@ -200,7 +193,7 @@
 
     <div class="screenshot">
       <img src="images/advanced-report-en.png" alt="Pro Report">
-      <div class="caption">Pro report — no watermark, complete analysis sections</div>
+      <div class="caption">Pro report — no watermark</div>
     </div>
 
     <div class="screenshot">
@@ -213,11 +206,11 @@
       <div class="caption">Settings screen — language and Pro options such as the known-exploited check (KEV) and the exploit prediction score (EPSS); online enrichment and vulnerability lookup are further down</div>
     </div>
 
-    <h2>Unlimited Review <span class="pro-badge">Pro</span></h2>
-    <p>Reviews are unlimited in all editions. Pro enables approval workflow, full reports, and multi-project management to complete the entire review process.</p>
+    <h2>Number of Reviews</h2>
+    <p>Reviews are unlimited in all editions. Pro also offers approval status tracking, SBOM review reports without a watermark, and multiple projects.</p>
 
     <h2>Approval Workflow <span class="pro-badge">Pro</span></h2>
-    <p>The Pro approval workflow enables formal approval of review results.</p>
+    <p>Record approval requests, returns and resumed reviews.</p>
     <table class="manual-table">
       <tr><th>Status</th><th>Description</th></tr>
       <tr><td>NotStarted</td><td>Review not yet started</td></tr>
@@ -226,23 +219,16 @@
       <tr><td>PendingApproval</td><td>Awaiting approver review (Pro)</td></tr>
       <tr><td>Returned</td><td>Returned by approver for revision (Pro)</td></tr>
     </table>
-    <p>After completing a review, click "Request Approval" to transition to PendingApproval. The approver can then approve or return the review.</p>
+    <p>After a review is complete, "Request Approval" sets the status to PendingApproval. You can then record a return and resume the review.</p>
 
-    <h2>Full Reports <span class="pro-badge">Pro</span></h2>
-    <p>Free edition HTML reports include a watermark. Pro removes the watermark and includes additional detailed sections:</p>
-    <ul>
-      <li>Executive Summary (with review statistics)</li>
-      <li>Action Required section</li>
-      <li>Risk Analysis section (RiskReason / RecommendedAction / Evidence)</li>
-      <li>AI section</li>
-      <li>Disclaimer</li>
-    </ul>
+    <h2>SBOM review reports without a watermark <span class="pro-badge">Pro</span></h2>
+    <p>Free SBOM review reports (HTML and PDF) show a watermark and a notice. Pro omits them and adds an AI section when the review was opened from a folder scan and AI components were found. Folder scan HTML reports have no watermark. In folder scan reports, the advanced analysis, license analysis, vulnerability analysis, and delta scan sections require Pro.</p>
 
     <h2>SBOM Diff <span class="pro-badge">Pro</span></h2>
     <p>Compare two SBOM files to detect added, removed, and changed packages, new and resolved vulnerabilities, and license changes. Combine with Delta Scan for efficient continuous review.</p>
 
     <h2>Online Enrichment <span class="pro-badge">Pro</span></h2>
-    <p>Enable "Online Enrichment" in Settings. When you press the enrichment button on the review screen, license information is retrieved from the following package registries:</p>
+    <p>Online features work when you enable them in Settings or specify them in the CLI. However, when you select the enrichment button on the Pro review screen, the package name and version number are sent to PyPI and NuGet, and the package name to npm, regardless of the settings. Components with no version number are not sent. For NuGet components whose version contains <code>*</code>, the package name is sent to <code>api.nuget.org</code> to get the version list; if a version can be resolved, it is then queried.</p>
     <table class="manual-table">
       <tr><th>Registry</th><th>Target</th></tr>
       <tr><td>PyPI</td><td>Python package license information</td></tr>

@@ -34,7 +34,7 @@ Currently tracking this in Excel? Manually writing review notes in Word? No audi
 
 You need a tool that **organizes the review** — not just scans.
 
-**Dependa imports your SBOM, classifies risks, supports review decisions, tracks approvals, and generates reports. Final decisions are always made by humans. Locally. Offline. No cloud. No account.**
+**Dependa imports your SBOM, classifies risks, supports review decisions, tracks approvals, and generates reports. Final decisions are always made by humans. Online features are optional. The Store version checks Pro ownership through Microsoft Store regardless of settings.**
 
 ## Why This Tool Exists
 
@@ -87,9 +87,11 @@ Dependa is not a scanner. It is a tool for reviewing, documenting, and explainin
 | Dependa IS | Dependa is NOT |
 |---|---|
 | A review and approval workflow tool | A vulnerability scanner (use Trivy, Snyk) |
-| A tool that classifies risk and organizes judgment | An SBOM generator (use Syft, CycloneDX CLI) |
+| A tool that classifies risk and organizes judgment | |
 | A tool that records decisions and generates audit reports | An auto-decision tool — humans make final calls |
 | A local-first desktop tool | A SaaS platform or CI/CD integration |
+
+A folder scan outputs a CycloneDX 1.5 JSON SBOM.
 
 ---
 
@@ -177,9 +179,9 @@ Home shows the main metrics (Action required, High Risk, Pending approval, and P
 - **Data Sovereignty** — AI service region and data destination checks
 - **IaC Support** — Terraform / Bicep / ARM JSON AI resource detection
 
-## Offline by Default
+## Online Features Are Optional
 
-Zero network requests unless you opt in. Risk analysis, license classification, policy checks, AI Governance, reports — all local.
+Online features are optional. The Store version checks Pro ownership through Microsoft Store regardless of settings. Risk analysis, license classification, policy checks, AI Governance, reports — all local.
 
 ## Free vs Pro
 
@@ -188,15 +190,15 @@ Zero network requests unless you opt in. Risk analysis, license classification, 
 | SBOM Import (CycloneDX / SPDX) | No limit | No limit |
 | Risk Analysis (full detail) | All | All |
 | Review | Unlimited | Unlimited |
-| Approval Workflow | View only | Full transitions |
-| Reports | Watermarked | Full |
+| Approval Workflow | Status display only | Request, return, resume |
+| SBOM review report | Watermarked | No watermark |
 | SBOM Diff | — | Yes |
 | Online Enrichment (PyPI / npm / NuGet) | — | Yes |
-| AI Governance Report | View only | Included in report |
+| AI Governance Report | In folder scan report | Folder scan report, plus an AI section in the SBOM review report with the AI component list, number of findings, and check items, without finding details (when the review was opened from a folder scan and AI components were found) |
 | Projects | 1 | Unlimited |
 
 **Free** answers: *what risks exist in this SBOM?*
-**Pro** answers: *review it, approve it, report it.*
+**Pro** adds: *request approval, record returns, and export SBOM review reports without a watermark.*
 
 Free is designed to show the value. Pro is designed to complete the workflow.
 

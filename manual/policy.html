@@ -129,7 +129,7 @@
     </table>
 
     <h2>レビューステータスとの連携</h2>
-    <p>v2.0 ではポリシー判定がレビューワークフロー（NotStarted → InReview → Completed → PendingApproval → Returned）と連携します。ポリシーで「要承認」となったパッケージは、レビュー完了後に承認ワークフロー（Pro）に進みます。</p>
+    <p>v2.0 ではポリシー判定がレビューワークフロー（NotStarted → InReview → Completed → PendingApproval → Returned）と連携します。承認依頼の状態は、レビュー単位で記録します（Pro）。</p>
 
     <h2>HTML レポートでの表示</h2>
     <p>分析結果から生成される HTML レポートにも判定記録が含まれます。</p>
@@ -235,7 +235,7 @@
     </table>
 
     <h2>Integration with Review Workflow</h2>
-    <p>In v2.0, policy judgments integrate with the review workflow (NotStarted -> InReview -> Completed -> PendingApproval -> Returned). Packages with "NeedApproval" policy proceed to the approval workflow (Pro) after review completion.</p>
+    <p>In v2.0, policy judgments integrate with the review workflow (NotStarted -> InReview -> Completed -> PendingApproval -> Returned). Approval status is recorded per review (Pro).</p>
 
     <h2>HTML Report</h2>
     <p>The HTML report generated from analysis results includes a policy judgment section.</p>

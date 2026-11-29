@@ -42,7 +42,7 @@
     "name": "Sumikko Lab",
     "url": "https://dependa.sumikkolab.com/"
   },
-  "dateModified": "2026-11-19"
+  "dateModified": "2026-11-29"
 }
 </script>
 <style>
@@ -128,13 +128,13 @@
   <div class="hero">
     <h1>Dependa | OSSを使っていいか判断し、記録して、説明できるツール</h1>
     <p class="sub-tagline">SBOM を読み込み、リスクを分類し、レビュー・承認・レポートを支援します。最終判断は人間が行います。</p>
-    <p class="subtitle">最終更新: 2026-11-28</p>
+    <p class="subtitle">最終更新: 2026-11-29</p>
     <span class="badge">CycloneDX</span>
     <span class="badge">SPDX</span>
     <span class="badge">Python</span>
     <span class="badge">Node.js</span>
     <span class="badge">NuGet</span>
-    <span class="badge">ローカル完結</span>
+    <span class="badge">解析は PC 上で実行</span>
     <div class="hero-buttons">
       <a href="https://apps.microsoft.com/detail/9P84RLQQ401D" class="store-btn">Microsoft Store で入手</a>
       <a href="manual/" class="manual-btn">ユーザーマニュアル</a>
@@ -265,11 +265,11 @@
       <tr><td>SBOM インポート</td><td>制限なし</td><td>制限なし</td></tr>
       <tr><td>リスク分析</td><td>全項目表示</td><td>全項目表示</td></tr>
       <tr><td>レビュー</td><td>無制限</td><td>無制限</td></tr>
-      <tr><td>承認フロー</td><td>表示のみ</td><td>全遷移</td></tr>
-      <tr><td>レポート出力</td><td>透かし付き</td><td>完全版</td></tr>
+      <tr><td>承認フロー</td><td>状態の表示のみ</td><td>依頼・差し戻し・再開</td></tr>
+      <tr><td>SBOM レビューレポート</td><td>透かし付き</td><td>透かしなし</td></tr>
       <tr><td>SBOM 差分比較</td><td>—</td><td>&#10003;</td></tr>
       <tr><td>オンライン補完</td><td>—</td><td>&#10003;</td></tr>
-      <tr><td>AI Governance レポート</td><td>表示のみ</td><td>レポート含む</td></tr>
+      <tr><td>AI Governance レポート</td><td>フォルダースキャンのレポートに出力</td><td>フォルダースキャンのレポートに加え、SBOM レビューレポートに AI コンポーネントの一覧、指摘の件数、確認項目を出力（フォルダースキャンから開いたレビューに AI コンポーネントがある場合。指摘の内容は出力しない）</td></tr>
       <tr><td>プロジェクト管理</td><td>1 件</td><td>無制限</td></tr>
     </table>
 
@@ -283,7 +283,7 @@
       <tr><td>レビューワークフロー</td><td>—</td><td>一部</td><td>手動</td><td>&#10003;</td></tr>
       <tr><td>承認フロー</td><td>—</td><td>—</td><td>手動</td><td>&#10003;</td></tr>
       <tr><td>監査向けレポート</td><td>—</td><td>ホーム</td><td>手動</td><td>HTML / PDF</td></tr>
-      <tr><td>ローカル完結</td><td>&#10003;</td><td>—</td><td>&#10003;</td><td>&#10003;</td></tr>
+      <tr><td>解析は PC 上で実行</td><td>&#10003;</td><td>—</td><td>&#10003;</td><td>&#10003;</td></tr>
     </table>
     <p class="compare-note">Trivy で SBOM を生成し、Dependa でレビュー。組み合わせて使う設計です。</p>
 
@@ -302,7 +302,7 @@
     </table>
 
     <div class="privacy-note">
-      <p><strong>プライバシー:</strong> 分析はすべて PC 上で完結します。オンライン機能はオプションで、有効にした場合のみ公開データベースを参照します。コードやプロジェクト情報がクラウドに送信されることはありません。</p>
+      <p><strong>プライバシー:</strong> 分析は PC 上で実行します。オンライン機能は任意で、有効にした場合や、補完ボタンを押した場合は、機能に応じてパッケージ名、バージョン番号、CVE 番号などを公開のサービスに送信します。ソースコードとプロジェクトファイルは送信しません。Store 版は、Pro の所有を Microsoft Store で確認します。</p>
     </div>
 
     <div class="store-cta">
@@ -339,13 +339,13 @@
   <div class="hero">
     <h1>Dependa | Decide if OSS is safe to use — review, approve, and report</h1>
     <p class="sub-tagline">Load an SBOM, classify OSS risks, and manage reviews, approvals, and reports. Final decisions are always made by humans.</p>
-    <p class="subtitle">Last updated: 2026-11-28</p>
+    <p class="subtitle">Last updated: 2026-11-29</p>
     <span class="badge">CycloneDX</span>
     <span class="badge">SPDX</span>
     <span class="badge">Python</span>
     <span class="badge">Node.js</span>
     <span class="badge">NuGet</span>
-    <span class="badge">Local-first</span>
+    <span class="badge">Analysis on your PC</span>
     <div class="hero-buttons">
       <a href="https://apps.microsoft.com/detail/9P84RLQQ401D" class="store-btn">Get it from Microsoft Store</a>
       <a href="manual/?lang=en" class="manual-btn">User Manual</a>
@@ -476,11 +476,11 @@
       <tr><td>SBOM Import</td><td>No limit</td><td>No limit</td></tr>
       <tr><td>Risk Analysis</td><td>Full display</td><td>Full display</td></tr>
       <tr><td>Review</td><td>Unlimited</td><td>Unlimited</td></tr>
-      <tr><td>Approval Workflow</td><td>View only</td><td>Full transitions</td></tr>
-      <tr><td>Report Export</td><td>With watermark</td><td>Full version</td></tr>
+      <tr><td>Approval Workflow</td><td>Status display only</td><td>Request, return, resume</td></tr>
+      <tr><td>SBOM review report</td><td>Watermarked</td><td>No watermark</td></tr>
       <tr><td>SBOM Diff</td><td>—</td><td>&#10003;</td></tr>
       <tr><td>Online Enrichment</td><td>—</td><td>&#10003;</td></tr>
-      <tr><td>AI Governance Report</td><td>View only</td><td>Included in report</td></tr>
+      <tr><td>AI Governance Report</td><td>In folder scan report</td><td>Folder scan report, plus an AI section in the SBOM review report with the AI component list, number of findings, and check items, without finding details (when the review was opened from a folder scan and AI components were found)</td></tr>
       <tr><td>Project Management</td><td>1 project</td><td>Unlimited</td></tr>
     </table>
 
@@ -494,7 +494,7 @@
       <tr><td>Review workflow</td><td>—</td><td>Partial</td><td>Manual</td><td>&#10003;</td></tr>
       <tr><td>Approval flow</td><td>—</td><td>—</td><td>Manual</td><td>&#10003;</td></tr>
       <tr><td>Audit-ready report</td><td>—</td><td>Home</td><td>Manual</td><td>HTML / PDF</td></tr>
-      <tr><td>Fully local</td><td>&#10003;</td><td>—</td><td>&#10003;</td><td>&#10003;</td></tr>
+      <tr><td>Analysis on your PC</td><td>&#10003;</td><td>—</td><td>&#10003;</td><td>&#10003;</td></tr>
     </table>
     <p class="compare-note">Generate SBOMs with Trivy, review with Dependa. They work together by design.</p>
 
@@ -513,7 +513,7 @@
     </table>
 
     <div class="privacy-note">
-      <p><strong>Privacy:</strong> All analysis runs locally. Online features are optional and only query public databases when explicitly enabled. No code or project information is ever sent to the cloud.</p>
+      <p><strong>Privacy:</strong> Analysis runs on your PC. Online features are optional. When you enable them or select the enrichment button, data such as package names, version numbers or CVE IDs is sent to public services, depending on the feature. Source code and project files are not sent. The Store version checks Pro ownership through Microsoft Store.</p>
     </div>
 
     <div class="store-cta">
